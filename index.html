@@ -1,0 +1,1400 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CIM-atelier</title>
+<style>
+/*!
+MIT License
+
+Copyright (c) 2026 Han Joosten
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+*{box-sizing:border-box}
+:root{--inkt:#24233e;--link:#4e36b6;--lijn:#d7d4cb;--papier:#fffdf6;--geel:#ffe268;--lila:#e6dfff;--kleur:var(--geel)}
+body{margin:0;color:var(--inkt);background:var(--papier);font:17px/1.65 Arial,"Liberation Sans",sans-serif}
+a{color:var(--link);text-underline-offset:.2em}
+a[target="_blank"]::after{content:"\00a0↗";font-size:.85em}
+a:hover{color:#982f4b}
+[tabindex="-1"]:focus{outline:none}
+a:focus-visible,summary:focus-visible{outline:3px solid #6b37dc;outline-offset:4px}
+nav,main,.voet{max-width:1090px;margin:auto;padding-inline:4%}
+nav{display:flex;align-items:center;gap:24px;padding-block:22px;font-size:15px}
+nav a,.rij,.knop{text-decoration:none;font-weight:700;color:var(--inkt)}
+[hidden]{display:none!important}
+.skip{position:absolute;z-index:5;left:12px;top:10px;transform:translateY(-160%);background:var(--inkt);color:white;padding:10px 18px;border-radius:8px;font-weight:bold}
+.skip:focus{transform:none;color:white}
+main:focus-visible{outline:3px solid var(--link);outline-offset:-3px}
+#leskeuze{padding-block:10px;gap:10px;flex-wrap:wrap;border-block:1px dashed #9b98a5}
+#leskeuze span{margin-right:auto;font-size:15px}
+#leskeuze a{display:grid;place-items:center;min-width:40px;height:40px;background:white;border:1px solid var(--inkt);border-radius:11px}
+#leskeuze a:hover{background:#fff5cb}
+#leskeuze a[aria-current]{background:var(--kleur);border-width:2px;box-shadow:2px 3px var(--inkt);transform:rotate(-5deg)}
+nav[aria-label="Hoofdnavigatie"] a[aria-current]{background:linear-gradient(transparent 56%,var(--geel) 56% 91%,transparent 91%)}
+.logo{margin-right:auto;display:flex;align-items:center;gap:9px;font-size:25px;letter-spacing:-.06em}
+.logo svg{width:37px;transform:rotate(-8deg)}
+main{padding-block:14px}
+h1,h2,h3{line-height:1.13;text-wrap:balance;letter-spacing:-.04em}
+h1{font-size:clamp(34px,4.2vw,52px);margin:18px 0 24px}
+h2{font-size:clamp(26px,3vw,34px);margin:1.35em 0 .55em}
+small,.voet,b{font:700 13px/1.5 "Courier New",monospace}
+small{text-transform:uppercase;letter-spacing:.07em;padding:5px 10px;background:var(--kleur);display:inline-block;transform:rotate(-1.6deg);border-radius:3px}
+.hero{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:2%;background-color:var(--lila);background-image:radial-gradient(#cfc3f4 1px,transparent 1px);background-size:18px 18px;padding:4% 5%;border:2px solid;border-radius:26px;box-shadow:4px 5px var(--inkt)}
+.hero h1{font-size:clamp(44px,5.4vw,70px);letter-spacing:-.065em;line-height:.98;max-width:7em;margin:22px 0}
+.hero p{max-width:440px;line-height:1.46}
+.schets{width:100%;transform:rotate(2deg)}
+.knop{display:inline-block;background:var(--inkt);color:white;padding:11px 22px;border-radius:30px;font-size:16px;margin-top:6px}
+.knop:hover{background:#5238be;color:white}
+.rij{display:grid;grid-template-columns:50px 1fr auto;align-items:center;border:1.5px solid var(--inkt);padding:13px 20px;gap:12px;color:var(--inkt);background:white;border-radius:16px;margin:12px 0;font-size:19px;letter-spacing:-.02em}
+.rij:hover{background:#fff8d8;color:var(--inkt);box-shadow:3px 3px var(--inkt)}
+[id$="-2"],a[href="#les-2"]{--kleur:#b1edcf}
+[id$="-3"],a[href="#les-3"]{--kleur:#ffb7a4}
+[id$="-4"],a[href="#les-4"]{--kleur:#c6b6ff}
+[id$="-5"],a[href="#les-5"]{--kleur:#ffbddb}
+.rij b{display:grid;place-items:center;background:var(--kleur);color:var(--inkt);width:40px;height:38px;transform:rotate(-6deg);border:1.5px solid;border-radius:11px;font-size:18px}
+.rij:nth-of-type(even) b{transform:rotate(5deg)}
+.rij i{font:24px Arial,sans-serif}
+.hulp{margin-top:24px;padding:20px;background:#e4f6ed;border-radius:14px;font-size:16px}
+article{max-width:760px;margin:auto;overflow-wrap:anywhere;padding-block:20px}
+article h1+p>strong:only-child{color:#524f66;font-weight:500;font-size:16px}
+article h2,article h3{scroll-margin:20px}
+article>h2:before{content:"";display:inline-block;width:.42em;height:.85em;margin-right:.38em;border-radius:4px;background:var(--kleur);transform:rotate(8deg)}
+blockquote{margin:26px 0;position:relative;background:#fff2b6;border-radius:3px 14px 5px 8px;padding:4px 22px;font:italic 20px/1.5 Georgia,serif}
+#antwoord-1 blockquote{font:inherit;text-align:center;padding:8px 12px}
+#antwoord-1 blockquote p{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
+#antwoord-1 blockquote em:after{content:" →"}
+@media(max-width:620px){
+  #antwoord-1 blockquote p{grid-template-columns:1fr}
+  #antwoord-1 blockquote em:after{content:" ↓"}
+}
+#antwoord-1 blockquote strong{display:inline-block;background:white;border:1px solid var(--inkt);border-radius:8px;padding:3px 8px}
+blockquote:before{content:"";position:absolute;background:#b8a6fca8;width:76px;height:19px;top:-9px;left:40%;transform:rotate(-4deg)}
+li{margin-block:9px}
+details{margin:18px 0;border:1.5px solid var(--inkt);box-shadow:3px 3px var(--kleur);border-radius:14px;background:white;padding-inline:clamp(12px,3vw,24px)}
+details[open]{padding-bottom:12px}
+summary{padding-block:16px;cursor:pointer;font-weight:700;color:var(--inkt)}
+summary:hover{color:var(--link)}
+details[open]>summary{border-bottom:2px solid var(--kleur)}
+details h2{margin-top:24px}
+.tabel{container-type:inline-size;margin-block:22px}
+.kolomnaam{display:none}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;overflow-wrap:anywhere;hyphens:auto}
+th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--lijn)}
+th{background:var(--kleur)}
+tr:nth-child(even){background:#f6f5f0}
+footer,.voet{border-top:1px dashed #9b98a5;margin-top:32px;padding-block:20px}
+.voet{color:#555368;font-weight:400}
+@container (max-width:620px){
+  table,tbody,tr,td{display:block}
+  thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  tr{margin-bottom:14px;border:1px solid var(--lijn);border-radius:12px;overflow:hidden}
+  td,td[style]{text-align:left!important;padding:9px 13px}
+  td:first-child{background:var(--kleur);font-weight:bold}
+  td:last-child{border-bottom:0}
+  .kolomnaam{display:block;font-size:14px;font-weight:bold;color:#423857;margin-bottom:2px}
+}
+@media(max-width:720px){
+nav{flex-wrap:wrap;gap:10px 16px;font-size:14px;padding-block:14px}
+.logo{width:100%}
+#leskeuze{gap:7px;justify-content:space-between}
+#leskeuze span{width:100%}
+#leskeuze a{width:16%}
+main{padding-block:12px}
+.hero{display:block;position:relative;padding:22px 18px;border-radius:19px}
+.hero h1{font-size:clamp(30px,8.7vw,50px);margin:23px 0 14px}
+.hero small{font-size:11px;letter-spacing:0}
+.schets{position:absolute;width:27%;max-width:132px;right:3%;top:48px}
+.hero p{font-size:16px;margin:20px 0 14px}
+.knop{font-size:15px;padding:10px 16px}
+.rij{grid-template-columns:36px 1fr auto;padding:12px 10px;gap:9px;font-size:16px;line-height:1.4}
+.rij b{width:33px;height:33px;font-size:16px}
+body{font-size:16px}
+ol,ul{padding-left:22px}
+th,td{padding:9px}
+}
+.rechten pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media print{.voet>span,.voet details{display:none}.voet{font-size:10pt}header,footer,.skip{display:none}main{padding:0}.tabel{overflow:visible}table{font-size:10pt}body{background:white;color:black}}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud">Ga naar de hoofdinhoud</a>
+<header><nav aria-label="Hoofdnavigatie">
+<a class="logo" href="#start"><svg aria-hidden="true" viewBox="0 0 36 36" fill="#24233e"><path d="M7 8H28L8 28Z" stroke="#24233e" stroke-width="2" fill="none"/><circle cx="7" cy="8" r="6"/><circle cx="8" cy="28" r="6"/><circle cx="28" cy="8" r="6" fill="#8669ef"/></svg>CIM-atelier</a>
+<a href="#start">Bijeenkomsten</a><a href="#leidraad">Leidraad</a><a href="#controlelijst">Controlelijst</a>
+</nav>
+<nav id="leskeuze" aria-label="Bijeenkomsten" hidden>
+<span></span>
+<a href="#les-1" aria-label="Les 1 · Wie is de korpschef?" title="Wie is de korpschef?">1</a>
+<a href="#les-2" aria-label="Les 2 · Wat kun je uit twee meldingen afleiden?" title="Wat kun je uit twee meldingen afleiden?">2</a>
+<a href="#les-3" aria-label="Les 3 · Wie nam dit besluit?" title="Wie nam dit besluit?">3</a>
+<a href="#les-4" aria-label="Les 4 · Wat verandert er op 1 juli?" title="Wat verandert er op 1 juli?">4</a>
+<a href="#les-5" aria-label="Les 5 · Welke pizza’s verkopen het beste?" title="Welke pizza’s verkopen het beste?">5</a>
+</nav></header>
+<main id="inhoud" tabindex="-1">
+<section id="start">
+<div class="hero"><div>
+<small>Aan de slag · 5 bijeenkomsten</small>
+<h1>Semantisch modelleren</h1>
+<p>Pak een pen en een vel papier. Hoe maak je een conceptueel informatiemodel (CIM) dat een ander zonder jouw uitleg kan gebruiken?</p>
+<a class="knop" href="#les-1">Start met les 1 →</a>
+</div>
+<svg class="schets" aria-hidden="true" viewBox="0 0 400 330">
+<defs>
+<pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" stroke="#bfd3ec" fill="none"/></pattern>
+</defs>
+<g stroke="#24233e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g transform="rotate(-9 188 164)">
+<rect x="83" y="46" width="212" height="255" rx="14" fill="#24233e"/>
+<rect x="76" y="40" width="212" height="255" rx="14" fill="#80dfbb"/>
+<rect x="76" y="32" width="212" height="252" rx="12" fill="#fffef6"/>
+<rect x="77" y="33" width="210" height="250" rx="12" fill="url(#grid)" stroke="none"/>
+<path d="M96 45V28q5-16 13-2v5M128 45V28q5-16 13-2v5M160 45V28q5-16 13-2v5M192 45V28q5-16 13-2v5M224 45V28q5-16 13-2v5M256 45V28q5-16 13-2v5"/>
+<path d="M134 100q42-23 84-9m-12-10 15 10-16 8m28 22q18 48-15 80m-1-17-1 19 18-7m-74 25q-65-12-49-83m-10 10 11-13 6 16" stroke="#5344cf"/>
+<circle cx="118" cy="102" r="22" fill="#ff977f"/>
+<rect x="225" y="72" width="38" height="38" rx="7" fill="#baa4ff"/>
+<path d="M163 139q4-33 10-5l11 7q32-20 20 2l-5 15q24 22 3 19l-16-3q-17 33-21 7l-2-12q-38-2-12-20Z" fill="#ffdb4f"/>
+<path d="M174 151v4m9-4v4m-11 5q6 9 14 0" stroke-width="2.6"/>
+<path d="M156 242q41-9 72-3m-54 11 42-4" stroke-width="3"/>
+</g>
+<g transform="translate(259 0) rotate(29 44 131)">
+<rect x="23" y="15" rx="12" width="44" height="48" fill="#ff9eb2"/>
+<path d="M23 56h44v146l-22 52-22-52Z" fill="#ffda54"/>
+<path d="M36 58v140m17-140v140" stroke="#e78b22" stroke-width="5"/>
+<path d="M23 202q6-13 14 0 7-14 16 0 7-12 14 0l-22 52Z" fill="#ffe2c0"/>
+<path d="M38 238h14l-7 16Z" fill="#24233e"/>
+<rect x="20" y="42" width="50" height="18" rx="4" fill="#92dccc"/>
+<path d="M21 51h48" stroke-width="2"/>
+</g>
+<g transform="rotate(12 83 246)">
+<path d="M23 210q58-20 118 20L40 307Z" fill="#ffd653"/>
+<path d="M21 203q66-20 121 18c13 10 0 23-10 16q-48-29-107-15c-16 4-17-16-4-19Z" fill="#ff9957"/>
+<g fill="#ff745d" stroke-width="2.5"><circle cx="54" cy="240" r="10"/><circle cx="99" cy="240" r="8"/><circle cx="60" cy="272" r="8"/></g>
+<path d="M79 232l-5 8m8 18 2-4m-39 6-2-5"/>
+</g>
+<path d="M35 90q2 21 21 22-18 2-21 23-3-20-19-23 17-3 19-22ZM344 214q3 26 23 28-20 2-23 28-3-24-23-28 20-2 23-28Z" fill="#ffe86d"/>
+<path d="M330 41l7-21m14 32 17-18m-6 34 20-5M148 300l-13 16m30-13-3 17"/>
+</g></svg></div>
+<h2>Op het programma</h2>
+<p>Werk zelfstandig of met een collega. Reken per bijeenkomst op een uur. De eerste vier hebben kort huiswerk. Reserveer vooraf 45 minuten voor de voorbereiding van bijeenkomst 5.</p>
+<a class="rij" href="#les-1"><b>01</b><span>Wie is de korpschef?</span><i aria-hidden="true">→</i></a>
+<a class="rij" href="#les-2"><b>02</b><span>Wat kun je uit twee meldingen afleiden?</span><i aria-hidden="true">→</i></a>
+<a class="rij" href="#les-3"><b>03</b><span>Wie nam dit besluit?</span><i aria-hidden="true">→</i></a>
+<a class="rij" href="#les-4"><b>04</b><span>Wat verandert er op 1 juli?</span><i aria-hidden="true">→</i></a>
+<a class="rij" href="#les-5"><b>05</b><span>Welke pizza’s verkopen het beste?</span><i aria-hidden="true">→</i></a>
+<p class="hulp"><strong>Zo werk je.</strong> Maak eerst je eigen schets. Open de stappen één voor één en vergelijk pas daarna je werk met de uitwerking. Gebruik de <a href="#leidraad">leidraad</a> voor uitleg en de <a href="#controlelijst">controlelijst</a> om je model te beoordelen.</p>
+</section>
+<article id="les-1" hidden><small>Bijeenkomst 1 van 5</small><h1>Wie is de korpschef?</h1>
+<p><strong>Bijeenkomst 1 · 60 minuten · zelfstandig of in tweetallen</strong></p>
+<p>Stel je voor dat je als informatieanalist werkt bij een organisatie. Het is 15 december 2026. Een collega vertelt je dat Milan de korpschef is.</p>
+<p><strong>Hoe zou je de betekenis van deze mededeling vastleggen in een conceptueel informatiemodel?</strong></p>
+<h2 id="les-1--1-maak-je-eerste-schets--10-minuten">1. Maak je eerste schets · 10 minuten</h2>
+<p>Een conceptueel informatiemodel (CIM) laat zien wat begrippen betekenen en hoe ze samenhangen. In deze oefening kies je zelf hoe je dat tekent. De personen en gebeurtenissen zijn verzonnen.</p>
+<ol>
+<li>Teken op papier wat je collega je heeft verteld. Gebruik woorden en lijnen. Schrijf bij elke lijn hoe je die hardop leest.</li>
+<li>Lees je schets als een zin. Kun je er de mededeling van je collega uit terughalen?</li>
+<li>Schrijf een vraag op die je met je schets kunt beantwoorden. Geef ook het antwoord dat je uit de schets afleest.</li>
+</ol>
+<p>Bewaar deze eerste schets en je vraag tot en met bijeenkomst 5. Je komt er aan het einde van de module op terug. Open de volgende stappen één voor één.</p>
+<details>
+<summary>2. Open als je eerste schets en je vraag klaar zijn · 25 minuten</summary>
+<h2 id="les-1--een-tweede-vraag">Een tweede vraag</h2>
+<p>Je collega vraagt wie op 30 juni en op 1 juli 2026 korpschef was. Je krijgt de volgende gegevens.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Datum</th>
+<th>Wat weet je?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 juli 2020</td>
+<td>Isa begint als korpschef.</td>
+</tr>
+<tr>
+<td>1 juli 2026</td>
+<td>Isa stopt met ingang van deze dag. Milan volgt Isa diezelfde dag op.</td>
+</tr>
+<tr>
+<td>15 december 2026</td>
+<td>Tot en met deze dag is bevestigd dat Milan het ambt bekleedt.</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>Noteer voor beide dagen je antwoord en het gegeven waarop je dat baseert.</li>
+<li>Probeer beide antwoorden uit je eerste schets af te lezen. Wat lukt al? Wat ontbreekt er nog?</li>
+<li>Maak een tweede schets waarin je alle gegevens kunt opnemen. Omcirkel wat bij de wisseling hetzelfde blijft.</li>
+<li>Dek de tabel af. Laat je partner beide antwoorden uit de schets aflezen of doe het zelf. Wijs aan hoe je kunt zien of Isa op 1 juli nog meetelt.</li>
+</ol>
+<p>Een <strong>competentievraag</strong> beschrijft welke kennis je met een model wilt kunnen uitdrukken of afleiden. Schrijf de tweede vraag van je collega zo op dat je haar ook voor een ander ambt en een andere datum kunt gebruiken. Controleer of je met die ene vraag de bekleder op elk van de twee datums kunt achterhalen.</p>
+<p>Lukt het nog niet om de namen en datums los te laten? Bekijk <a href="#leidraad--1-van-informatiebehoefte-naar-competentievraag">hoe de bibliothecaris van een concrete vraag naar een competentievraag gaat</a>.</p>
+</details>
+<details>
+<summary>3. Open als je tweede schets klaar is · 15 minuten</summary>
+<h2 id="les-1--een-ander-ambt">Een ander ambt</h2>
+<p>Bij een andere organisatie bekleden Kim en Lou op 1 juli 2026 samen hetzelfde ambt. In dit fictieve voorbeeld is dat toegestaan.</p>
+<ol>
+<li>Maak een kopie van je tweede schets. Probeer daarin de situatie van Kim en Lou weer te geven.</li>
+<li>Moest je iets veranderen aan de manier waarop je een ambt en een persoon met elkaar verbindt? Leg uit waarom wel of niet.</li>
+<li>Tel voor elk van de twee ambten hoeveel personen het op 1 juli bekleden. Vergelijk dat met het aantal personen dat in de loop van 2026 korpschef was.</li>
+</ol>
+<p><strong>Controle</strong> — Kan een lezer van je schets zien wie elkaar opvolgen en wie het ambt tegelijk bekleden?</p>
+</details>
+<details>
+<summary>4. Open na de derde stap · 10 minuten</summary>
+<h2 id="les-1--bespreek-je-keuze">Bespreek je keuze</h2>
+<p>Leg je schetsen naast elkaar. Maak de volgende zinnen af.</p>
+<ul>
+<li>Mijn model moet antwoord geven op …</li>
+<li>Mijn eerste schets kon … omdat …</li>
+<li>Ik behoud of verander … omdat het geval van … laat zien dat …</li>
+</ul>
+<p>Je hebt geoefend hoe je met een concreet geval een modelkeuze toetst. Controleer of je toelichting een vraag, een keuze en een voorbeeld bevat waaruit blijkt waarom die keuze werkt of tekortschiet.</p>
+</details>
+<details>
+<summary>Huiswerk · Open na de nabespreking · circa 10 minuten</summary>
+<h2 id="les-1--een-onvolledig-dossier">Een onvolledig dossier</h2>
+<p>Neem een kopie van je tweede schets. Stel dat je alleen weet dat Isa op 1 juli 2020 begon en met ingang van 1 juli 2026 stopte. Verwijder alle overige gegevens uit de kopie.</p>
+<p>Wat kun je voor 30 juni en 1 juli 2026 nog zeggen? Beschrijf twee verschillende situaties die op 1 juli bij de overgebleven gegevens passen. Welk extra gegeven zou het verschil aantonen?</p>
+</details>
+<p><a href="#antwoord-1">Vergelijk na afloop je redenering met de uitwerking</a>. Het antwoord op het huiswerk staat daar apart.</p>
+<footer><a href="#start">Terug naar overzicht</a></footer></article>
+<article id="antwoord-1" hidden><small>Bijeenkomst 1 · Uitwerking</small><h1>Uitwerking · Wie is de korpschef?</h1>
+<p><a href="#les-1">Terug naar de opdracht</a></p>
+<h2 id="antwoord-1--van-één-mededeling-naar-een-vraag">Van één mededeling naar een vraag</h2>
+<p>‘Milan is korpschef op 15 december 2026’ voldoet als eerste schets in woorden. ‘Wie is vandaag korpschef?’ past daarbij. De algemene competentievraag luidt bijvoorbeeld <strong>Welke natuurlijke personen bekleden een bepaald ambt op een gegeven moment?</strong> Het meervoud laat ruimte voor meer dan één antwoord.</p>
+<p>Een andere formulering is prima als je het ambt en het tijdstip kunt kiezen en de bekleders terugkrijgt. ‘Welk ambt bekleedt Milan?’ kijkt in de andere richting. Daarmee vind je niet vanzelf Milans voorganger.</p>
+<h2 id="antwoord-1--twee-schetsen-vergelijken">Twee schetsen vergelijken</h2>
+<p>Stel dat je bij het ambt één naam schrijft en die bij iedere wisseling vervangt. Op 15 december lees je Milan af. Hoe weet je dan nog of Isa of iemand anders op 30 juni korpschef was? Twee verschillende voorgeschiedenissen leveren dezelfde schets op.</p>
+<p>Een mogelijke tweede schets onderscheidt drie begrippen.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Begrip</th>
+<th>Betekenis in deze casus</th>
+<th>Voorbeeld</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Natuurlijk persoon</td>
+<td>Een mens die een ambt kan bekleden</td>
+<td>Isa of Milan</td>
+</tr>
+<tr>
+<td>Ambt</td>
+<td>De positie die bij opvolging blijft bestaan</td>
+<td>Het ambt van korpschef</td>
+</tr>
+<tr>
+<td>Ambtsbekleding</td>
+<td>Het feit dat één bepaalde persoon een bepaald ambt gedurende een ononderbroken periode bekleedt</td>
+<td>Isa’s bekleding van het ambt van korpschef</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Ambtsbekleding</strong> <em>hoort bij</em> <strong>Natuurlijk persoon</strong></p>
+<p><strong>Ambtsbekleding</strong> <em>betreft</em> <strong>Ambt</strong></p>
+</blockquote>
+<p>Begin beide keren bij dezelfde ambtsbekleding. Vul bijvoorbeeld die van Isa in. Bij de eerste relatie kom je uit bij Isa, bij de tweede bij het ambt van korpschef. Waar kom je uit als je bij de bekleding van Milan begint?</p>
+<p>Elke bekleding hoort bij één persoon. Elke bekleding betreft één ambt. De tijdsaanduidingen horen bij die specifieke bekleding.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Bekleding</th>
+<th>Persoon</th>
+<th>Ambt</th>
+<th>Begint op</th>
+<th>Eindigt met ingang van</th>
+<th>Bevestigd tot en met</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eerste</td>
+<td>Isa</td>
+<td>Korpschef</td>
+<td>1 juli 2020</td>
+<td>1 juli 2026</td>
+<td>30 juni 2026</td>
+</tr>
+<tr>
+<td>Tweede</td>
+<td>Milan</td>
+<td>Korpschef</td>
+<td>1 juli 2026</td>
+<td>Onbekend</td>
+<td>15 december 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p>Op <strong>30 juni</strong> vind je Isa. Op <strong>1 juli</strong> valt Isa af omdat haar einddag niet meetelt. Milans begindag telt wel mee. Op <strong>15 december</strong> is Milan nog bevestigd. Uit de laatste bevestiging volgt geen einddatum.</p>
+<p>Heb je een tijdlijn of een relatie met datums getekend? Ook die voldoet voor deze vraag als je iedere bekleding afzonderlijk kunt terugvinden. Een aparte bekleding wordt vooral handig zodra je naar precies die bekleding wilt verwijzen, bijvoorbeeld om aan te geven welk besluit haar liet ontstaan. In dit voorbeeld noemen we zo’n persoonlijke bekleding een <strong>individuele juridische hoedanigheid</strong>. Isa’s bekleding eindigt op het moment dat die van Milan begint. Het ambt blijft bestaan.</p>
+<h2 id="antwoord-1--wat-bewijst-het-tegenvoorbeeld">Wat bewijst het tegenvoorbeeld?</h2>
+<p>Op 1 juli tel je in de casus één bekleder bij het ambt van korpschef en twee bij het andere ambt. Bij dat andere ambt teken je twee gelijktijdige bekledingen. Elke bekleding heeft nog steeds één drager.</p>
+<p>De <strong>cardinaliteit</strong> zegt hier hoeveel personen op één tijdstip bij een ambt kunnen horen. De opvolging van Isa door Milan toont alleen dat de persoon kan wisselen. Het fictieve geval van Kim en Lou toetst de algemene beperking tot één persoon. Het zegt niets over de juridische toelaatbaarheid van twee gelijktijdige korpschefs.</p>
+<details>
+<summary>Huiswerk · Vergelijk pas nadat je twee situaties hebt bedacht</summary>
+<p>Op 30 juni is Isa bevestigd. Op 1 juli weten we dat Isa’s bekleding is geëindigd. Er kan een opvolger zijn van wie het bewijs ontbreekt. Het ambt kan ook vacant zijn. Beide situaties passen bij de resterende feiten.</p>
+<p>Een bevestigde benoeming met ingang van 1 juli kan een opvolger aantonen. Voor de conclusie dat niemand het ambt bekleedt, heb je bijvoorbeeld een expliciete bevestiging van de vacature op die dag nodig. Een lege uitkomst alleen is onvoldoende.</p>
+</details>
+<h2 id="antwoord-1--wat-heb-je-zojuist-geleerd">Wat heb je zojuist geleerd?</h2>
+<p>Een persoon en een ambt kun je afzonderlijk blijven herkennen wanneer de bekleding verandert. Test bij een nieuw voorbeeld wat hetzelfde blijft en wat begint of eindigt. <a href="#leidraad--1-van-informatiebehoefte-naar-competentievraag">Lees verder in de modelleerleidraad</a>.</p>
+<footer><a href="#les-2">Naar bijeenkomst 2 →</a></footer></article>
+<article id="les-2" hidden><small>Bijeenkomst 2 van 5</small><h1>Wat kun je uit twee meldingen afleiden?</h1>
+<p><strong>Bijeenkomst 2 · 60 minuten · zelfstandig of in tweetallen</strong></p>
+<p>In de vorige les volgde je twee mensen die hetzelfde ambt bekleedden. Nu volg je één persoon die twee keer iets doet. Hoe laat je dat in je schets zien?</p>
+<p>Een collega stuurt je twee meldingen over verkeersovertredingen. Je collega bevestigt dat het in beide meldingen om dezelfde Jan gaat. De namen en gebeurtenissen zijn verzonnen.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Melding</th>
+<th>Tekst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Jan heeft een administratieve sanctie opgelegd.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Jan heeft in een ander geval een administratieve sanctie opgelegd.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Een administratieve sanctie is hier een geldboete. Je collega vraagt hoeveel keer Jan volgens deze meldingen een boete heeft opgelegd.</p>
+<h2 id="les-2--1-maak-een-schets--10-minuten">1. Maak een schets · 10 minuten</h2>
+<p>Teken op papier wat er in de twee meldingen staat. Gebruik woorden en lijnen. Schrijf bij elke lijn hoe je die leest.</p>
+<p>Dek de meldingen af. Wijs in je schets aan wie de boetes heeft opgelegd en hoe vaak. Kan iemand anders zien dat het in beide gevallen om dezelfde Jan gaat?</p>
+<p>Bewaar je schets. Open telkens één volgende stap.</p>
+<details>
+<summary>2. Open na je eerste schets · 25 minuten</summary>
+<h2 id="les-2--je-collega-heeft-een-tweede-vraag">Je collega heeft een tweede vraag</h2>
+<p>‘Wie van onze twee ambtenaren mag zo’n boete opleggen, en op grond waarvan?’</p>
+<p>Je krijgt twee nieuwe gegevens. Je hebt geen juridische voorkennis nodig. De samenvatting hieronder volstaat voor deze oefening.</p>
+<ul>
+<li><strong>Uit de wet.</strong> Volgens <a href="https://openwet.nl/nl/BWBR0004581/2026-01-01.html#HoofdstukIIIArtikel3" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">artikel 3 lid 1</a> van de Wet administratiefrechtelijke handhaving verkeersvoorschriften zijn de ambtenaren die bij algemene maatregel van bestuur zijn aangewezen belast met het toezicht. Volgens <a href="https://openwet.nl/nl/BWBR0004581/2026-01-01.html#HoofdstukIIIArtikel3" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">lid 2</a> mogen zij een administratieve sanctie opleggen voor gedragingen die zij zelf of die een geautomatiseerd systeem hebben vastgesteld. De betrokkene moet minstens twaalf jaar zijn. Dit is een samenvatting voor de oefening.</li>
+<li><strong>Uit de casus.</strong> Jan en Noor behoren allebei tot de aangewezen groep. Neem voor de oefening aan dat Jan beide boetes op grond van deze regel heeft opgelegd. Je hebt geen andere meldingen gekregen.</li>
+</ul>
+<ol>
+<li>Beantwoord de tweede vraag in één zin. Onderstreep wat je uit de wet haalt en omcirkel wat je uit de casus haalt.</li>
+<li>Maak een kopie van je eerste schets. Vul die aan tot je beide vragen kunt beantwoorden. Geef elke nieuwe lijn een betekenis.</li>
+<li>Je collega zegt dat Jan en Noor ‘dezelfde bevoegdheid’ hebben. Wijs aan wat ze delen en wat je voor ieder apart hebt vastgelegd.</li>
+<li>Schrijf zelf twee definities van één zin. Wat is in deze casus een <em>bevoegdheid</em> en wat is een <em>uitoefening</em>? Begin met wat voor soort zaak het is en voeg toe waaraan je die herkent. Test beide definities met Noor en melding B.</li>
+</ol>
+<p>Twijfel je over je definities? Kijk <a href="#leidraad--2-begrippen-afbakenen-en-gevallen-herkennen">hoe je met een definitie bepaalt of een geval meetelt</a>.</p>
+<p><strong>Controle</strong> — Kun je vanuit elk van de twee namen uitleggen waarom die persoon een boete mag opleggen? Kun je vanuit melding B nog steeds aanwijzen wie de boete heeft opgelegd?</p>
+</details>
+<details>
+<summary>3. Open na je tweede schets · 15 minuten</summary>
+<h2 id="les-2--een-collega-stelt-een-kortere-werkwijze-voor">Een collega stelt een kortere werkwijze voor</h2>
+<p>‘Als we willen weten wie een boete mag opleggen, kunnen we toch gewoon alle namen uit de meldingen halen?’</p>
+<p>Probeer het uit. Schrijf de namen uit de meldingen onder elkaar. Zet ernaast de namen die je bij stap 2 vond. Leg uit waardoor de uitkomsten verschillen.</p>
+<p>Dek nu beide meldingen af. Gebruik nu uitsluitend de wetsregel en het gegeven dat Jan en Noor tot de aangewezen groep behoren. Welke vraag kun je nog beantwoorden? Welke informatie ben je kwijt?</p>
+<p><strong>Controle</strong> — Beschrijf twee situaties die allebei passen bij het ontbreken van meldingen over Noor.</p>
+</details>
+<details>
+<summary>4. Open na het vergelijken van de namen · 10 minuten</summary>
+<h2 id="les-2--leg-je-keuze-uit">Leg je keuze uit</h2>
+<p>Schrijf voor je collega twee vragen op die met ‘wie’ beginnen. Gebruik in de ene vraag ‘mag’ en in de andere ‘heeft’. Geef per vraag het antwoord dat je kunt onderbouwen en wijs de bijbehorende gegevens aan.</p>
+<p>Je hebt geoefend hoe je met twee vragen kunt nagaan of je model een belangrijk verschil in betekenis bewaart. Lees je toelichting nog eens. Kan je collega nu uitleggen waarom de korte werkwijze een onvolledig antwoord oplevert?</p>
+</details>
+<details>
+<summary>Huiswerk · Open na de nabespreking · circa 10 minuten</summary>
+<h2 id="les-2--een-derde-melding">Een derde melding</h2>
+<p>Jan legt in een derde geval op grond van dezelfde regel een boete op. Verder verandert er niets.</p>
+<p>Voeg dit toe aan een kopie van je tweede schets. Markeer wat je hebt toegevoegd. Noteer bij elk van je twee vragen uit stap 4 of het antwoord verandert. Bedenk ook een vraag waarvan het antwoord nu wél verandert.</p>
+</details>
+<p><a href="#antwoord-2">Vergelijk na afloop je redenering met de uitwerking</a>. Het huiswerk staat daar apart.</p>
+<footer><a href="#start">Terug naar overzicht</a></footer></article>
+<article id="antwoord-2" hidden><small>Bijeenkomst 2 · Uitwerking</small><h1>Uitwerking · Wat kun je uit twee meldingen afleiden?</h1>
+<p><a href="#les-2">Terug naar de opdracht</a></p>
+<h2 id="antwoord-2--eén-naam-twee-handelingen">Eén naam, twee handelingen</h2>
+<p>De bevestiging van je collega vertelt je dat het om één persoon gaat. De naam alleen zou ook bij twee naamgenoten passen. Jan heeft volgens de meldingen twee keer een boete opgelegd. Het woord ‘ander’ in melding B is belangrijk. Twee meldingen zouden ook over één gebeurtenis kunnen gaan. In deze casus kun je twee verschillende handelingen aanwijzen.</p>
+<p>Een eerste schets kan bestaan uit één persoon, Jan, met twee lijnen naar de handelingen A en B. Lees elke lijn als ‘heeft verricht’.</p>
+<h2 id="antwoord-2--wat-bedoelen-we-met-dezelfde-bevoegdheid">Wat bedoelen we met ‘dezelfde bevoegdheid’?</h2>
+<p>Jan en Noor mogen allebei een administratieve sanctie opleggen. <a href="https://openwet.nl/nl/BWBR0004581/2026-01-01.html#HoofdstukIIIArtikel3" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">Artikel 3 lid 2</a> geeft de regel voor de groep uit <a href="https://openwet.nl/nl/BWBR0004581/2026-01-01.html#HoofdstukIIIArtikel3" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">lid 1</a>. Dat Jan en Noor tot die groep behoren, weten we uit de casus. Hun namen staan niet in de wetsregel.</p>
+<p>Je kunt met ‘dezelfde’ bedoelen dat ze hetzelfde <strong>soort</strong> handeling mogen verrichten. Vraag je aan wie de bevoegdheid toekomt, dan wil je ook per persoon kunnen antwoorden. In deze uitwerking onderscheiden we daarom drie begrippen.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Begrip</th>
+<th>Vraag</th>
+<th>Wat tel je in deze casus?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rechtsregel</td>
+<td>Waarop berust de bevoegdheid?</td>
+<td>Eén gedeelde regel die de bevoegdheid toekent, <a href="https://openwet.nl/nl/BWBR0004581/2026-01-01.html#HoofdstukIIIArtikel3" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">artikel 3 lid 2</a></td>
+</tr>
+<tr>
+<td>Individuele bevoegdheid</td>
+<td>Aan wie komt de bevoegdheid toe?</td>
+<td>Twee, één van Jan en één van Noor</td>
+</tr>
+<tr>
+<td>Bevoegdheidsuitoefening</td>
+<td>Welke handelingen zijn bekend?</td>
+<td>Twee, beide door Jan</td>
+</tr>
+</tbody>
+</table></div>
+<p>De laatste twee aantallen zijn toevallig gelijk. Je ziet het verschil zodra je per persoon kijkt.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Persoon</th>
+<th>Individuele bevoegdheid</th>
+<th>Bekende uitoefeningen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jan</td>
+<td>Jans bevoegdheid om een sanctie op te leggen</td>
+<td>A en B</td>
+</tr>
+<tr>
+<td>Noor</td>
+<td>Noors bevoegdheid om een sanctie op te leggen</td>
+<td>Geen vermeld</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lees de tweede schets bijvoorbeeld zo. Handeling B is een uitoefening van Jans bevoegdheid. Die bevoegdheid komt Jan toe omdat hij tot de aangewezen groep behoort. Voor Noor kun je dezelfde redenering bij haar aanwijzing beginnen, ook zonder handeling.</p>
+<h2 id="antwoord-2--passen-de-voorbeelden-bij-je-definities">Passen de voorbeelden bij je definities?</h2>
+<p>Een sanctiebevoegdheid is hier de door de wet aan een aangewezen ambtenaar gegeven mogelijkheid om onder de gestelde voorwaarden een administratieve sanctie op te leggen. Een uitoefening is de concrete handeling waarbij een ambtenaar van die mogelijkheid gebruikmaakt.</p>
+<p>Probeer nu de definitie ‘Een bevoegde ambtenaar is iemand die een boete heeft opgelegd’. Met die omschrijving kun je Noor niet herkennen op basis van haar aanwijzing. Je hebt een handeling als criterium gebruikt waar de vraag naar de bevoegdheid gaat.</p>
+<h2 id="antwoord-2--kan-het-eenvoudiger">Kan het eenvoudiger?</h2>
+<p>Misschien heb je één soort bevoegdheid getekend met een lijn ‘heeft’ vanuit elke persoon. Daarmee kun je de twee vragen beantwoorden als je ook afzonderlijk vastlegt wie elke handeling verrichtte. De twee lijnen drukken dan het verschil per persoon uit.</p>
+<p>Een afzonderlijke bevoegdheid per persoon tekenen helpt zodra je vanuit een handeling precies wilt aanwijzen welke bevoegdheid is gebruikt. Probeer dat met B. Kun je bij Jans bevoegdheid uitkomen zonder ook bij die van Noor uit te komen?</p>
+<h2 id="antwoord-2--de-proef-met-de-namen">De proef met de namen</h2>
+<ul>
+<li><strong>Wie mag een boete opleggen?</strong> Jan en Noor, op grond van de regel en hun aanwijzing.</li>
+<li><strong>Wie heeft volgens de meldingen een boete opgelegd?</strong> Alleen Jan komt in de meldingen voor.</li>
+</ul>
+<p>Wie alleen de namen uit de meldingen haalt, mist Noor. Misschien heeft zij nog nooit een boete opgelegd. Misschien heeft ze dat wel gedaan en ontbreekt de melding in dit overzicht. Beide situaties passen bij wat we weten.</p>
+<p>Zonder meldingen blijft de eerste vraag te beantwoorden. Voor de tweede ontbreekt dan alle informatie over concrete handelingen.</p>
+<details>
+<summary>Huiswerk · Wat verandert er bij een derde melding?</summary>
+<p>Voeg handeling C toe. Verbind C met Jan en met de bevoegdheid die hij ook bij A en B gebruikte. De regel en beide individuele bevoegdheden blijven gelijk.</p>
+<p>De antwoorden op de twee wie-vragen blijven gelijk. Vraag je ‘Hoe vaak heeft Jan volgens de meldingen een boete opgelegd?’, dan verandert het antwoord van twee in drie.</p>
+</details>
+<h2 id="antwoord-2--wat-heb-je-zojuist-geleerd">Wat heb je zojuist geleerd?</h2>
+<p>Een definitie helpt je bepalen of een geval meetelt. Probeer haar uit met een passend geval én een grensgeval. <a href="#leidraad--2-begrippen-afbakenen-en-gevallen-herkennen">Lees verder in de modelleerleidraad</a>.</p>
+<footer><a href="#les-3">Naar bijeenkomst 3 →</a></footer></article>
+<article id="les-3" hidden><small>Bijeenkomst 3 van 5</small><h1>Wie nam dit besluit?</h1>
+<p><strong>Bijeenkomst 3 · 60 minuten · zelfstandig of in tweetallen</strong></p>
+<p>In de vorige les maakte je onderscheid tussen wie iets mag doen en wie het heeft gedaan. Wat als iemand namens een ander beslist?</p>
+<p>Een collega laat je een bericht zien over aanvraag A van een beveiligingsorganisatie. De organisatie wil een medewerker zonder leidinggevende taken inzetten.</p>
+<blockquote>
+<p>Op 15 augustus 2026 heeft Robin, politiechef van de regionale eenheid, namens de korpschef toestemming gegeven om deze medewerker in te zetten.</p>
+</blockquote>
+<p>Je collega wil later kunnen terugvinden wie over de aanvraag heeft beslist. Hoe zou jij de betekenis van dit bericht vastleggen?</p>
+<h2 id="les-3--1-maak-een-eerste-schets--10-minuten">1. Maak een eerste schets · 10 minuten</h2>
+<p>Teken op papier wat er in het bericht staat. Kies zelf welke begrippen je gebruikt. Schrijf bij elke lijn hoe je die hardop leest.</p>
+<p>Dek het bericht af. Lees je schets voor alsof je je collega vertelt wat er is gebeurd. Kun je alle informatie uit het bericht terugvinden? Markeer woorden waarvan je de betekenis nog wilt controleren.</p>
+<p>De personen, aanvragen en besluiten zijn verzonnen. Open telkens één volgende stap.</p>
+<details>
+<summary>2. Open na je eerste schets · 25 minuten</summary>
+<h2 id="les-3--twee-vragen-over-aanvraag-a">Twee vragen over aanvraag A</h2>
+<p>Een collega zegt ‘Robin heeft beslist’. Een ander zegt ‘Dit is een besluit van de korpschef’. Kunnen ze allebei gelijk hebben?</p>
+<p>Je hebt genoeg aan de drie punten hieronder. Lees ze één voor één en wijs telkens aan over wie het gaat. De wetsartikelen kun je desgewenst nalezen.</p>
+<ul>
+<li><strong>Toestemming.</strong> Voor deze aanvraag kent de wet de bevoegdheid om toestemming te geven toe aan de korpschef. De organisatie heeft de vereiste vergunning en geen vestiging op een luchtvaartterrein.</li>
+<li><strong>Mandaat.</strong> Een bestuursorgaan kan iemand bevoegd maken om in zijn naam besluiten te nemen. Dat heet mandaat. Wie binnen de grenzen van dat mandaat beslist, neemt een besluit dat juridisch geldt als een besluit van het bestuursorgaan.</li>
+<li><strong>De politiechef.</strong> De korpschef heeft de politiechef mandaat gegeven voor onder meer dit soort aanvragen. Neem aan dat Robin bij A binnen alle grenzen van dat mandaat handelde.</li>
+</ul>
+<p>Bronnen voor deze samenvatting zijn <a href="https://openwet.nl/nl/BWBR0008973/2025-07-01.html#Paragraaf2Artikel7" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">artikel 7 lid 2</a> van de Wet particuliere beveiligingsorganisaties en recherchebureaus, <a href="https://openwet.nl/nl/BWBR0005537/2026-08-15.html#Hoofdstuk10Titeldeel10.1Afdeling10.1.1Artikel10:1" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">artikel 10:1</a> en <a href="https://openwet.nl/nl/BWBR0005537/2026-08-15.html#Hoofdstuk10Titeldeel10.1Afdeling10.1.1Artikel10:2" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">artikel 10:2</a> van de Algemene wet bestuursrecht en <a href="https://zoek.officielebekendmakingen.nl/stcrt-2026-23730-n1.html#d17e360" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">artikel 2.1</a>, <a href="https://zoek.officielebekendmakingen.nl/stcrt-2026-23730-n1.html#d17e555" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">artikel 4.1</a> en <a href="https://zoek.officielebekendmakingen.nl/stcrt-2026-23730-n1.html#d17e585" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">artikel 4.2</a> van het Mandaatbesluit politie 2026.</p>
+<ol>
+<li>Formuleer bij elk van de twee uitspraken de vraag waarop die uitspraak antwoord geeft.</li>
+<li>Maak een kopie van je schets en vul die aan. Laat zien wie handelde, wiens bevoegdheid werd gebruikt en op grond waarvan Robin mocht beslissen.</li>
+<li>Schrijf twee algemene zinnen die ook over een andere aanvraag kunnen gaan. Vervang daarvoor de namen door begrippen uit je schets.</li>
+<li>Een <strong>objecttype</strong> beschrijft een soort zaken waarover je informatie wilt vastleggen. Een <strong>instantie</strong> is één geval van dat type. Onderstreep in één zin de typen en zet er de voorbeelden uit A bij.</li>
+<li>Lees één relatie ook andersom. Kies één tijdstip. Hoeveel verschillende gevallen zijn per richting minimaal nodig en maximaal mogelijk? Markeer welke grenzen je nog zou moeten navragen.</li>
+</ol>
+<p>Kom je er bij de aantallen niet uit? Bekijk <a href="#leidraad--3-van-een-voorbeeld-naar-een-model">hoe je een relatie in beide richtingen leest</a>.</p>
+<p><strong>Controle</strong> — Begin bij het besluit over A. Volg je lijnen en leg aan je collega uit hoe je beide uitspraken beoordeelt. Wijs aan waar het mandaat in je uitleg een rol speelt.</p>
+</details>
+<details>
+<summary>3. Open als je beide uitspraken hebt onderzocht · 15 minuten</summary>
+<h2 id="les-3--een-tweede-aanvraag">Een tweede aanvraag</h2>
+<p>Op dezelfde dag beslist Noa over aanvraag B van dezelfde soort. Noa is toegevoegd lid van de eenheidsleiding.</p>
+<p><a href="https://zoek.officielebekendmakingen.nl/stcrt-2026-23730-n1.html#d17e621" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">Artikel 4.3</a> van het Mandaatbesluit politie 2026 staat toe dat een politiechef onder voorwaarden ook een toegevoegd lid laat beslissen namens het bestuursorgaan. Zo’n verlening op basis van een bestaand mandaat heet <strong>ondermandaat</strong>.</p>
+<p>Schrijf op wat je nu weet. Kun je al aanwijzen op grond waarvan Noa over B mocht beslissen? Welk gegeven zou je opvragen?</p>
+<details>
+<summary>Open pas nadat je hebt opgeschreven wat je zou opvragen</summary>
+<p>Robin heeft, na instemming van de korpschef, schriftelijk ondermandaat verleend aan Noa als toegevoegd lid. Het ondermandaat berust op het mandaat van de politiechef uit stap 2. Het omvat aanvraag B. Neem aan dat Noa binnen alle grenzen van dit ondermandaat heeft gehandeld.</p>
+<p>Voeg B toe aan je tweede schets. Volg vanaf beide besluiten de lijnen naar wie handelde en naar het bestuursorgaan namens wie dat gebeurde. Markeer de extra stap bij B.</p>
+<p><strong>Controle</strong> — Kun je met je schets twee verschillende vragen beantwoorden? Wie heeft Noa het ondermandaat verleend? Aan welk bestuursorgaan wordt het besluit over B juridisch toegerekend?</p>
+</details>
+</details>
+<details>
+<summary>4. Open na je vergelijking van A en B · 10 minuten</summary>
+<h2 id="les-3--bespreek-je-model">Bespreek je model</h2>
+<p>Je collega stelt voor om bij ieder besluit alleen de naam van de persoon die besliste te bewaren. Kies één vraag die je daarmee kunt beantwoorden en één vraag waarvoor je meer nodig hebt.</p>
+<p>Laat in je algemene model zien welke begrippen en relaties je wilt behouden. Probeer je keuze uit op A én B. Werk je samen, laat dan je partner de lijnen volgen zonder jouw toelichting.</p>
+<p>Je hebt geoefend hoe je met twee gevallen kunt ontdekken welke verschillende betekenissen achter het woord ‘wie’ schuilgaan. Controleer of elke lijn in je model een eenduidige betekenis heeft.</p>
+</details>
+<details>
+<summary>Huiswerk · Open na de nabespreking · circa 10 minuten</summary>
+<h2 id="les-3--eén-verwijzing-ontbreekt">Eén verwijzing ontbreekt</h2>
+<p>Stel dat niet meer bekend is op grond van welk mandaat Noa’s ondermandaat is verleend. De verlening door Robin staat nog steeds vast. Ook de gegevens over de twee aanvragen blijven gelijk.</p>
+<p>Maak een kopie van je schets en je voorbeeldgegevens. Laat daarin zien dat deze informatie ontbreekt. Als je het verschil al niet kon weergeven, leg dan uit waarom en bedenk hoe je dat zou kunnen veranderen.</p>
+<p>Welke vragen over A en B kun je nog beantwoorden? Welke conclusie kun je niet meer onderbouwen? Wat zou je moeten opvragen om dat wel te kunnen?</p>
+</details>
+<p><a href="#antwoord-3">Vergelijk na afloop je redenering met de uitwerking</a>. Het huiswerk staat daar apart.</p>
+<footer><a href="#start">Terug naar overzicht</a></footer></article>
+<article id="antwoord-3" hidden><small>Bijeenkomst 3 · Uitwerking</small><h1>Uitwerking · Wie nam dit besluit?</h1>
+<p><a href="#les-3">Terug naar de opdracht</a></p>
+<h2 id="antwoord-3--twee-juiste-antwoorden-bij-a">Twee juiste antwoorden bij A</h2>
+<p><strong>Wie heeft feitelijk beslist?</strong> Robin, in de functie van politiechef.</p>
+<p><strong>Van welk bestuursorgaan geldt dit juridisch als besluit?</strong> Van de korpschef. De bevoegdheid om toestemming te geven komt in deze casus toe aan de korpschef. Robin mocht die bevoegdheid namens de korpschef uitoefenen. We weten uit de opdracht dat Robin binnen het mandaat bleef.</p>
+<p>‘Politiechef’ en ‘korpschef’ lijken op elkaar. Lees de eerste zin nog eens met de twee functies verwisseld. Je zou dan iets anders zeggen over wie namens wie handelde. De naam van de persoon die op die dag korpschef was, heb je voor geen van beide antwoorden nodig.</p>
+<h2 id="antwoord-3--van-de-schets-naar-een-algemeen-model">Van de schets naar een algemeen model</h2>
+<p>Een <strong>bevoegdheidsuitoefening</strong> is hier het nemen van een concreet besluit. Een <strong>bevoegdheidsdrager</strong> is degene aan wie de uitgeoefende bevoegdheid toekomt. In deze casus is de korpschef dat bestuursorgaan.</p>
+<p>Een mogelijke schets lees je als volgt. De middelste kolom geeft telkens de betekenis van een lijn.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Beginbegrip</th>
+<th>Relatie</th>
+<th>Eindbegrip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bevoegdheidsuitoefening</td>
+<td>is verricht door</td>
+<td>Handelende partij</td>
+</tr>
+<tr>
+<td>Bevoegdheidsuitoefening</td>
+<td>is een uitoefening van</td>
+<td>Bevoegdheid</td>
+</tr>
+<tr>
+<td>Bevoegdheid</td>
+<td>komt toe aan</td>
+<td>Bevoegdheidsdrager</td>
+</tr>
+</tbody>
+</table></div>
+<p>Met deze drie zinnen kun je Robin en de korpschef uit elkaar houden. De vraag op grond waarvan Robin mocht handelen vraagt nog om een verband met het mandaat. Teken dat verband bij het nemen van het besluit. Zo kun je straks per besluit terugvinden waarop de handelende partij zich baseerde.</p>
+<h2 id="antwoord-3--van-type-naar-geval-en-terug">Van type naar geval en terug</h2>
+<p>In de zin ‘Een bevoegdheidsuitoefening is verricht door een handelende partij’ kun je het nemen van het besluit over A en Robin als concrete gevallen aanwijzen. De betekenis van de lijn tussen beide typen noemen we een <strong>relatiesoort</strong>.</p>
+<p>Bij A kennen we één handelende partij. Dat bewijst geen algemeen maximum. Omgekeerd kan Robin op de peildag al meer besluiten hebben genomen. De casus geeft daarover geen uitsluitsel. Vraag ook of in je afbakening een partij mag voorkomen zonder bekende handeling. Dan laat je in die richting nul bekende handelingen toe.</p>
+<h2 id="antwoord-3--wat-voegt-b-toe">Wat voegt B toe?</h2>
+<p>Stel dat Robin wel ondermandaat mocht verlenen en dat nooit heeft gedaan. Dan zou Noa nog steeds toegevoegd lid kunnen zijn. De functie en de regel uit stap 3 passen dus ook bij een situatie waarin geen ondermandaat is verleend.</p>
+<p>Het aanvullende bericht geeft de ontbrekende informatie. Robin heeft het ondermandaat daadwerkelijk verleend. In je algemene model kun je nu de zin toevoegen ‘Een ondermandaat berust op een mandaat’. Voor B kun je precies aanwijzen welk mandaat dat is.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Vraag</th>
+<th>Besluit A</th>
+<th>Besluit B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wie handelde?</td>
+<td>Robin</td>
+<td>Noa</td>
+</tr>
+<tr>
+<td>Op grond waarvan?</td>
+<td>Mandaat van de politiechef</td>
+<td>Ondermandaat van het toegevoegde lid, gebaseerd op datzelfde mandaat</td>
+</tr>
+<tr>
+<td>Wie verleende het ondermandaat?</td>
+<td>Niet van toepassing</td>
+<td>Robin als politiechef</td>
+</tr>
+<tr>
+<td>Wiens toestemmingsbevoegdheid werd uitgeoefend?</td>
+<td>Die van de korpschef</td>
+<td>Die van de korpschef</td>
+</tr>
+<tr>
+<td>Van wie geldt het als besluit?</td>
+<td>De korpschef</td>
+<td>De korpschef</td>
+</tr>
+</tbody>
+</table></div>
+<p>De extra stap bij B verklaart waarom Noa mocht handelen. De korpschef blijft het bestuursorgaan namens wie Noa beslist. Voor beide uitkomsten gebruiken we het gegeven dat binnen de grenzen is gehandeld.</p>
+<h2 id="antwoord-3--hoeveel-moet-je-vastleggen">Hoeveel moet je vastleggen?</h2>
+<p>Eén naam per besluit beantwoordt de vraag wie handelde. Met twee afzonderlijke relaties, ‘verricht door’ en ‘namens’, kun je ook het bestuursorgaan terugvinden. Dat kan genoeg zijn voor een overzicht van beslissingen.</p>
+<p>Wil je ook kunnen uitleggen waarom Noa mocht handelen, dan ontbreekt in dat overzicht de onderbouwing. Probeer met alleen die twee relaties te laten zien welk ondermandaat Noa gebruikte en waarop het berustte. Dat is een reden om het mandaat en het ondermandaat zelf in je model op te nemen.</p>
+<details>
+<summary>Huiswerk · Welke stap kun je nog onderbouwen?</summary>
+<p>Als je alleen ‘verricht door’ en ‘namens’ hebt opgenomen, kunnen je schetsen vóór en na het verlies van de informatie gelijk zijn. Dat is een bruikbare bevinding. Je model maakt de onderbouwing van het ondermandaat dan niet zichtbaar. Je kunt beide varianten ook in woorden naast je schets zetten.</p>
+<p>In een model waarin je de mandaten afzonderlijk hebt opgenomen, vind je bij B nog steeds Noa, de verlening door Robin en het ondermandaat. Je kunt vanuit dat ondermandaat niet meer volgen welk mandaat eraan ten grondslag lag. Dat Robin ook over A besliste, bewijst op zichzelf niet dat precies dat mandaat de basis was.</p>
+<p>De route bij A blijft intact. Ook de koppeling van de toestemmingsbevoegdheid aan de korpschef kan nog zichtbaar zijn. Wat ontbreekt is de onderbouwing van één stap bij B. Je kunt daaruit niet concluderen dat Noa onbevoegd was.</p>
+<p>Vraag het ondermandaatbesluit met de vermelding van het oorspronkelijke mandaat op. Controleer of dat de ontbrekende stap onderbouwt.</p>
+</details>
+<h2 id="antwoord-3--wat-heb-je-zojuist-geleerd">Wat heb je zojuist geleerd?</h2>
+<p>Een zin over één geval is een vertrekpunt voor een algemene relatie. Lees haar ook terug en onderzoek per richting hoeveel gevallen tegelijk mogelijk zijn. <a href="#leidraad--3-van-een-voorbeeld-naar-een-model">Lees verder in de modelleerleidraad</a>.</p>
+<footer><a href="#les-4">Naar bijeenkomst 4 →</a></footer></article>
+<article id="les-4" hidden><small>Bijeenkomst 4 van 5</small><h1>Wat verandert er op 1 juli?</h1>
+<p><strong>Bijeenkomst 4 · 60 minuten · zelfstandig of in tweetallen</strong></p>
+<p>In de vorige les onderzocht je namens wie Robin mocht beslissen. Nu wisselen op dezelfde dag de korpschef en de regeling. Welke antwoorden veranderen daardoor?</p>
+<p>Je hoeft de regels niet vooraf te kennen. Begin met de twee berichten. Laat vragen open totdat je de dossierstukken krijgt.</p>
+<p>Je collega werkt aan een overzicht van besluiten bij de politie. Er liggen twee berichten op tafel.</p>
+<blockquote>
+<p>Isa stopt met ingang van 1 juli 2026 als korpschef. Milan volgt Isa diezelfde dag op.</p>
+</blockquote>
+<blockquote>
+<p>Op 1 juli 2026 treedt het <a href="https://zoek.officielebekendmakingen.nl/stcrt-2026-23730-n1.html#d17e1038" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">Mandaatbesluit politie 2026</a> in werking. De regeling uit 2024 vervalt.</p>
+</blockquote>
+<p>Je collega wil voor 30 juni én voor 1 juli kunnen uitleggen wie korpschef is, wie toestemming mag geven voor de inzet van een beveiliger en wat er met een eerder ondermandaat gebeurt.</p>
+<p>Een <strong>mandaat</strong> geeft iemand de bevoegdheid namens een bestuursorgaan besluiten te nemen. Bij <strong>ondermandaat</strong> krijgt iemand die bevoegdheid via een ander die daarvoor al mandaat heeft. De namen en individuele gevallen in deze oefening zijn verzonnen.</p>
+<h2 id="les-4--1-maak-de-vragen-precies--10-minuten">1. Maak de vragen precies · 10 minuten</h2>
+<p>Een competentievraag beschrijft welke kennis je met een conceptueel informatiemodel wilt kunnen uitdrukken of afleiden.</p>
+<ol>
+<li>Maak van het verzoek drie competentievragen. Formuleer ze zo dat je ook andere personen of datums kunt invullen.</li>
+<li>Schrijf per vraag op welk antwoord je voor 30 juni en 1 juli uit de berichten kunt halen. Zet een vraagteken waar je nog informatie mist.</li>
+<li>Kies één vraagteken en noteer welk gegeven je zou opvragen.</li>
+</ol>
+<p><strong>Controle</strong> — Kan een collega bij elk antwoord aanwijzen op welk bericht je het baseert? Bewaar je vragen. Open de volgende stappen één voor één.</p>
+<details>
+<summary>2. Open als je drie vragen op papier hebt · 25 minuten</summary>
+<h2 id="les-4--bouw-één-model">Bouw één model</h2>
+<p>Je ontvangt twee aanvullende dossierstukken. De rechtsbronnen zijn hieronder samengevat. Je hebt geen andere documenten nodig.</p>
+<p><strong>Dossier A — Inzet van een beveiliger</strong></p>
+<p>Een beveiligingsorganisatie met vergunning wil een medewerker zonder leidinggevende taken inzetten. De organisatie heeft geen vestiging op een luchtvaartterrein. Voor dit geval wijst <a href="https://openwet.nl/nl/BWBR0008973/2025-07-01.html#Paragraaf2Artikel7" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">artikel 7 lid 2</a> van de Wet particuliere beveiligingsorganisaties en recherchebureaus de korpschef aan om toestemming te geven. Dit geldt op beide dagen. Je collega vraagt aan wie de wet deze bevoegdheid geeft.</p>
+<p><strong>Dossier B — Een eerder ondermandaat</strong></p>
+<p>Onder de regeling uit 2024 heeft de korpschef mandaat verleend aan een politiechef. Op basis van dat mandaat heeft de politiechef ondermandaat verleend. Het dossier bevestigt dat dit ondermandaat op 30 juni gold, dat de korpschef instemde en dat het ondermandaat verenigbaar is met de regeling uit 2026. Welke besluiten er precies onder vallen, staat hier niet bij.</p>
+<p><a href="https://zoek.officielebekendmakingen.nl/stcrt-2026-23730-n1.html#d17e1038" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">Artikel 6.1</a> van het Mandaatbesluit politie 2026 regelt de wisseling van de regelingen. De <a href="https://zoek.officielebekendmakingen.nl/stcrt-2026-23730-n1.html#d17e1619" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">toelichting</a> bij dat artikel beschrijft wat er bij de overgang gebeurt met eerdere ondermandaatbesluiten. Volgens die toelichting blijven besluiten uit de oude regeling met instemming van de korpschef van kracht voor zover ze niet in strijd zijn met de nieuwe regeling. Je collega wil weten welke gegevens voortzetting bij de overgang ondersteunen.</p>
+<h3 id="les-4--wat-lever-je-op">Wat lever je op?</h3>
+<ol>
+<li>Verfijn zo nodig je drie vragen. Maak <strong>één schets</strong> met algemene begrippen. Geef iedere lijn een betekenis die je als zin kunt voorlezen. Schrijf de namen, datums en concrete gevallen er apart bij.</li>
+<li>Lees één relatie in beide richtingen, zoals bij de vorige oefening. Noteer de grenzen die op één tijdstip gelden en markeer de aannames.</li>
+<li>Vul je antwoorden voor beide dagen aan. Volg per antwoord de lijnen in je schets. Schrijf erbij waar je een regel, een toelichting of een gegeven uit het dossier gebruikt.</li>
+</ol>
+<p><strong>Controle</strong> — Kun je met deze stukken onderbouwen dat het ondermandaat uit B ook de toestemming uit A omvat? Wijs het bewijs aan of benoem wat ontbreekt.</p>
+<p><strong>Tijd over?</strong> Kies twee begrippen die een collega zou kunnen verwarren. Schrijf voor elk een korte definitie of verbeter je eerdere omschrijving. Geef een voorbeeld dat het verschil laat zien.</p>
+</details>
+<details>
+<summary>3. Open als je de antwoorden uit je model kunt aflezen · 15 minuten</summary>
+<h2 id="les-4--verander-één-gegeven-per-keer">Verander één gegeven per keer</h2>
+<p>Wil je eerst een voorbeeld? Bekijk <a href="#leidraad--4-een-model-beoordelen-en-bijstellen">hoe je voorspelt wat er verandert als je één datum verschuift</a>.</p>
+<p><strong>Proef 1.</strong> Stel dat Isa pas op 1 augustus 2026 stopt en Milan dan begint. De regeling wisselt nog steeds op 1 juli. Alle andere gegevens blijven gelijk. Beantwoord je drie vragen opnieuw voor 1 juli. Markeer precies wat je in je schets moest wijzigen.</p>
+<p><strong>Proef 2.</strong> Ga terug naar de oorspronkelijke datums. Verwijder nu uitsluitend het gegeven dat de korpschef heeft ingestemd. Er is ook geen bericht dat de korpschef instemming weigerde. Welk antwoord kun je nu minder goed onderbouwen?</p>
+<p><strong>Controle</strong> — Leg bij iedere proef uit waarom de andere antwoorden gelijk blijven. Als je een verband moest veranderen, lees de oude en de nieuwe betekenis hardop.</p>
+</details>
+<details>
+<summary>4. Open na beide proeven · 10 minuten</summary>
+<h2 id="les-4--draag-je-model-over">Draag je model over</h2>
+<p>Laat een ander met jouw schets de drie vragen beantwoorden. Werk je alleen, dek dan je antwoorden af en begin bij de vragen.</p>
+<p>Je collega stelt voor om bij ieder ondermandaat alleen de naam van de toenmalige korpschef en de datum te bewaren. Kies één van je proeven en laat zien wat je collega met dat voorstel wel en niet kan vaststellen.</p>
+<p>Je hebt nu een model gemaakt en beoordeeld. Controleer of een lezer je begrippen kan onderscheiden, de relaties kan voorlezen en per antwoord kan aanwijzen welk bewijs nodig is. Noteer één keuze die je na de proeven behoudt of herziet en waarom.</p>
+</details>
+<details>
+<summary>Huiswerk · Open na de bespreking · circa 10 minuten</summary>
+<h2 id="les-4--een-vervolgvraag">Een vervolgvraag</h2>
+<p>‘Dus op 1 augustus gold dat ondermandaat nog steeds?’</p>
+<p>Gebruik de oorspronkelijke casus. Beschrijf twee mogelijke gebeurtenissen na 1 juli die tot een verschillend antwoord leiden. Welk document of gegeven zou je opvragen? Laat in je schets zien waar je dat zou vastleggen.</p>
+</details>
+<p><a href="#antwoord-4">Vergelijk na afloop je model met de uitwerking</a>. Het huiswerk staat daar apart.</p>
+<h2 id="les-4--voor-de-volgende-bijeenkomst--45-minuten">Voor de volgende bijeenkomst · 45 minuten</h2>
+<p>Plan naast het huiswerk hierboven nog 45 minuten in vóór bijeenkomst 5. <a href="#les-5">Schuif aan bij Bella Napoli</a>. Bereid eerst het gesprek met de eigenaresse voor (15 minuten). Lees daarna het gespreksverslag en maak je eigen model (30 minuten). Neem je drie belangrijkste vragen, je pizzamodel en je eerste schets uit bijeenkomst 1 mee.</p>
+<footer><a href="#start">Terug naar overzicht</a></footer></article>
+<article id="antwoord-4" hidden><small>Bijeenkomst 4 · Uitwerking</small><h1>Uitwerking · Wat verandert er op 1 juli?</h1>
+<p><a href="#les-4">Terug naar de opdracht</a></p>
+<h2 id="antwoord-4--welke-kennis-vragen-we-van-het-model">Welke kennis vragen we van het model?</h2>
+<p>Met de eerste twee berichten kun je al vaststellen wie het ambt bekleedt en wanneer de regelingen wisselen. Voor de bevoegdheid heb je dossier A nodig. Voor het oudere ondermandaat heb je dossier B en de toelichting nodig.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Mogelijke competentievraag</th>
+<th>30 juni 2026</th>
+<th>1 juli 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wie bekleedt het ambt op de peildag?</td>
+<td>Isa</td>
+<td>Milan</td>
+</tr>
+<tr>
+<td>Aan wie kent het voorschrift de bevoegdheid toe?</td>
+<td>De korpschef</td>
+<td>De korpschef</td>
+</tr>
+<tr>
+<td>Welk bewijs is er voor het voortbestaan van het ondermandaat?</td>
+<td>Dossier B bevestigt dat het op die dag gold.</td>
+<td>De herkomst uit 2024, eerdere gelding, instemming en verenigbaarheid ondersteunen samen de voortzetting bij de overgang.</td>
+</tr>
+</tbody>
+</table></div>
+<p>De derde vraag vraagt op de twee dagen om verschillend bewijs. Op 30 juni is de gelding een gegeven. Voor 1 juli trekken we een conclusie op basis van de <a href="https://zoek.officielebekendmakingen.nl/stcrt-2026-23730-n1.html#d17e1619" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">toelichting</a> en de fictieve feiten. <a href="https://zoek.officielebekendmakingen.nl/stcrt-2026-23730-n1.html#d17e1038" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">Artikel 6.1</a> zelf vertelt ons wanneer de oude regeling vervalt.</p>
+<h2 id="antwoord-4--een-mogelijke-schets-in-woorden">Een mogelijke schets in woorden</h2>
+<p>Lees elke rij als een zin. In de eerste drie kolommen staat het algemene model. De laatste kolom laat zien hoe je het met de casus kunt uitproberen.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Begrip</th>
+<th>Relatie</th>
+<th>Begrip</th>
+<th>Voorbeeld</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ambtsbekleding</td>
+<td>heeft als drager</td>
+<td>Persoon</td>
+<td>Isa draagt de eerste bekleding, Milan de tweede.</td>
+</tr>
+<tr>
+<td>Ambtsbekleding</td>
+<td>betreft</td>
+<td>Ambt</td>
+<td>Beide bekledingen betreffen het ambt van korpschef.</td>
+</tr>
+<tr>
+<td>Bevoegdheid</td>
+<td>komt toe aan</td>
+<td>Bestuursorgaan</td>
+<td>De toestemmingsbevoegdheid komt toe aan de korpschef.</td>
+</tr>
+<tr>
+<td>Bevoegdheid</td>
+<td>heeft als grondslag</td>
+<td>Wettelijk voorschrift</td>
+<td>De toekenning volgt uit <a href="https://openwet.nl/nl/BWBR0008973/2025-07-01.html#Paragraaf2Artikel7" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">artikel 7 lid 2</a>.</td>
+</tr>
+<tr>
+<td>Ondermandaat</td>
+<td>berust op</td>
+<td>Mandaat</td>
+<td>Het oudere ondermandaat berust op het mandaat van de politiechef.</td>
+</tr>
+<tr>
+<td>Mandaat</td>
+<td>heeft als mandaatgever</td>
+<td>Bestuursorgaan</td>
+<td>De korpschef verleende het mandaat aan de politiechef.</td>
+</tr>
+</tbody>
+</table></div>
+<p>De korpschef is hier het ambt dat we ook als bestuursorgaan beschouwen. Gebruik in de schets voor beide verwijzingen hetzelfde ambt. Zet de datums bij de afzonderlijke bekledingen. Bewaar bij het ondermandaat de herkomst uit de regeling van 2024, de bevestiging op 30 juni en de instemming. Leg bij de vergelijking met de regeling van 2026 vast dat het ondermandaat daarmee verenigbaar is.</p>
+<p>Dat dezelfde korpschef in beide dossiers voorkomt, bewijst niet dat dit ondermandaat de toestemmingsbevoegdheid omvat. Daarvoor moet je weten voor welke bevoegdheden het ondermandaat is verleend.</p>
+<h2 id="antwoord-4--twee-begrippen-afbakenen">Twee begrippen afbakenen</h2>
+<p>Een <strong>ambt</strong> is in deze casus een institutionele positie waaraan bevoegdheden kunnen zijn verbonden. Een <strong>ambtsbekleding</strong> is de band tussen één persoon en één ambt gedurende één ononderbroken periode. Het ambt van korpschef blijft bestaan als Isa’s bekleding eindigt. Daarmee kun je de definities uit elkaar houden.</p>
+<p>Een begrip krijgt betekenis door de omschrijving die je eraan geeft. Bij het modelleren bepaal je wat je afzonderlijk wilt beschrijven. Hier kiezen we <em>Persoon</em> als objecttype. Isa is een instantie daarvan. Haar bekleding is een instantie van een ander objecttype, <em>Ambtsbekleding</em>. De begindatum beschrijft een kenmerk van die bekleding. Zo’n kenmerk dat je met een waarde weergeeft, heet een <strong>attribuutsoort</strong>.</p>
+<p>Soms is een type een <strong>specialisatie</strong> van een ander type. In deze casus beschouwen we ieder bestuursorgaan binnen de afbakening als een ambt. De omgekeerde uitspraak volgt daar niet uit. De bekleding van een ambt is zelf geen ambt. Daarom past bij bekleding de relatie ‘betreft’ uit de tabel.</p>
+<p>De <strong>cardinaliteit</strong> van een relatie drukt uit hoeveel gevallen aan de ene kant bij één geval aan de andere kant kunnen horen. Volgens onze definitie betreft elke bekleding precies één ambt. Omgekeerd zien we per peildag één bekleding van dit ambt. Dat bewijst geen algemene ondergrens of bovengrens voor alle ambten. Twee opeenvolgende bekledingen zijn bovendien geen twee gelijktijdige bekledingen.</p>
+<h2 id="antwoord-4--wat-leren-de-proeven">Wat leren de proeven?</h2>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Proef op 1 juli</th>
+<th>Bekleder</th>
+<th>Drager van de toestemmingsbevoegdheid</th>
+<th>Voortzetting bij de overgang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alleen de opvolging verschuift</td>
+<td>Isa</td>
+<td>De korpschef</td>
+<td>Nog steeds onderbouwd. Het bewijs in B verandert niet.</td>
+</tr>
+<tr>
+<td>Alleen het bewijs van instemming ontbreekt</td>
+<td>Milan</td>
+<td>De korpschef</td>
+<td>Onvoldoende onderbouwd. Of er is ingestemd blijft onbekend.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Een tijdlijn met twee sporen voor ambtsbekledingen en regelingen werkt ook. Laat dan zien hoe je van het eerdere ondermandaat terugkomt bij de oorspronkelijke regeling en de instemming. De naam van de toenmalige korpschef en een datum helpen om de periode terug te vinden. Ze laten niet zien of de korpschef instemde. Bij de tweede proef blijven naam en datum immers gelijk.</p>
+<details>
+<summary>Huiswerk · Hoe ver reikt het bewijs?</summary>
+<p>Stel dat de politiechef het ondermandaat op 15 juli heeft ingetrokken. Stel in plaats daarvan dat op 31 juli bij controle is bevestigd dat het ongewijzigd voortduurt tot en met 1 augustus. Beide scenario’s passen bij voortzetting op 1 juli.</p>
+<p>Vraag het register en de onderliggende besluiten op. Controleer de ingangsdatum en het bereik van eventuele wijzigingen of intrekkingen. Verbind een intrekking met het specifieke ondermandaat en leg vast wanneer die ingaat. Zo blijft het eerdere antwoord voor de overgang bewaard.</p>
+</details>
+<h2 id="antwoord-4--wat-heb-je-zojuist-geleerd">Wat heb je zojuist geleerd?</h2>
+<p>Een goed tegenvoorbeeld verandert één gegeven. Voorspel vooraf welke antwoorden zouden moeten veranderen en welke gelijk zouden moeten blijven. <a href="#leidraad--4-een-model-beoordelen-en-bijstellen">Lees verder in de modelleerleidraad</a>.</p>
+<footer><a href="#les-5">Naar bijeenkomst 5 →</a></footer></article>
+<article id="les-5" hidden><small>Bijeenkomst 5 van 5</small><h1>Welke pizza’s verkopen het beste?</h1>
+<p><strong>Bijeenkomst 5 · Pizzeria Bella Napoli · 45 minuten voorbereiding en 60 minuten bespreking</strong></p>
+<p>Bij de politie onderzocht je welke gegevens je nodig had om een vraag te beantwoorden. Bij Bella Napoli bepaal je eerst samen met de eigenaresse wat haar vraag precies betekent.</p>
+<p><em>Bella Napoli is een fictieve oefencasus. Het gesprek, de bestellingen en alle aantallen zijn voor deze les bedacht.</em></p>
+<p>Bij Bella Napoli kun je in het restaurant eten, je bestelling afhalen of laten bezorgen. De menukaart vermeldt verschillende soorten pizza’s in meerdere maten. Je kunt ingrediënten toevoegen of weglaten. Je kunt ook zelf een pizza samenstellen.</p>
+<p>De eigenaresse overweegt de menukaart te veranderen. Ze wil sommige pizza’s meer onder de aandacht brengen en overweegt andere van de kaart te halen. Ze vraagt je om hulp.</p>
+<blockquote>
+<p>Welke pizza’s verkopen het beste? Welke informatie heb ik nodig om daarachter te komen?</p>
+</blockquote>
+<h2 id="les-5--voorbereiding-a--bereid-het-gesprek-voor--15-minuten">Voorbereiding A · Bereid het gesprek voor · 15 minuten</h2>
+<p>Morgen spreek je de eigenaresse. Schrijf de vragen op die je haar wilt stellen voordat je gaat modelleren. Kies de drie belangrijkste. Noteer bij elke vraag waarom het antwoord verschil kan maken.</p>
+<p><strong>Controle</strong> — Bedenk bij één vraag twee antwoorden die de eigenaresse zou kunnen geven. Zouden die tot een andere conclusie kunnen leiden? Bewaar je vragen voor de bespreking.</p>
+<details>
+<summary>Open na je voorbereiding het gespreksverslag</summary>
+<h2 id="les-5--aan-tafel-bij-bella-napoli">Aan tafel bij Bella Napoli</h2>
+<p>Dit fictieve gesprek geeft je de antwoorden waarmee je verder kunt werken.</p>
+<p><strong>Wat wilt u aan het eind van de maand kunnen zien?</strong></p>
+<p>‘Per soort wil ik weten hoeveel pizza’s we hebben verkocht. Zet de meest verkochte bovenaan. Als er twee bovenaan eindigen, wil ik ze allebei zien. Alle manieren van bestellen tellen mee.’</p>
+<p><strong>Wanneer telt een pizza mee?</strong></p>
+<p>‘Ik tel de exemplaren uit volledig betaalde bestellingen in de kalendermaand waarin de betaling is voltooid. Geannuleerde bestellingen laat ik weg. Voor deze eerste vergelijking gebruiken we alleen bestellingen die in één keer zijn betaald of nog helemaal niet betaald zijn. Terugbetalingen komen in deze gegevens niet voor.’</p>
+<p><strong>Hoe gaat u om met verschillende maten?</strong></p>
+<p>‘Tel voor het overzicht alle maten van een soort bij elkaar op. Ik wil daarna wel kunnen zien hoeveel kleine en grote exemplaren dat waren.’</p>
+<p><strong>En als iemand het recept verandert?</strong></p>
+<p>‘Een Margherita met extra olijven blijft voor mij een Margherita. Ook zonder kaas tel ik haar daarbij. Pizza’s die klanten helemaal zelf samenstellen, tel ik samen onder “Zelf samengesteld”.’</p>
+<p>Vergelijk dit verslag met je eigen vragen. Welke vraag van jou is nog open? Als je die informatie nodig hebt, markeer je aanname dan in je model.</p>
+</details>
+<details>
+<summary>Voorbereiding B · Open na het gesprek · 30 minuten</summary>
+<h2 id="les-5--maak-een-model-voor-een-collega">Maak een model voor een collega</h2>
+<p>Je collega gaat de vraag van de eigenaresse beantwoorden. Maak op één vel papier een conceptueel informatiemodel waarmee je collega dat kan doen. Kies zelf hoe je tekent.</p>
+<p>Even de aanpak terughalen? Gebruik <a href="#leidraad--5-zelf-aan-de-slag">het korte stappenplan in de leidraad</a>.</p>
+<ul>
+<li><strong>5 minuten.</strong> Baken af wat je model moet kunnen uitdrukken. Vertaal de vraag van de eigenaresse naar een of meer competentievragen. Formuleer ze zo dat je straks met een concreet voorbeeld kunt controleren of je model antwoord geeft.</li>
+<li><strong>15 minuten.</strong> Beperk je eerste schets tot de telling per soort en maat voor één betaalmaand. Kies twee begrippen die je scherp wilt onderscheiden en definieer ze. Geef de lijnen een leesbare betekenis. Werk bij één bepalende relatie de minimum- en maximumaantallen in beide richtingen op één tijdstip uit. Markeer open vragen.</li>
+<li><strong>10 minuten.</strong> Bedenk twee voorbeeldbestellingen. Laat zien wat je meetelt en waarom. Beschrijf één keuze die je ook anders had kunnen maken. Bedenk een situatie waarin het verschil ertoe doet.</li>
+</ul>
+<p>Neem je gespreksvragen, model en voorbeelden mee. Pak ook je eerste schets uit bijeenkomst 1 voor de afsluiting. Gebruik de <a href="#controlelijst">controlelijst</a> bij het vergelijken van de modellen. Werk dan waar nodig de andere definities en aantallen verder uit.</p>
+</details>
+<details>
+<summary>Open tijdens de bijeenkomst zodra de modellen zijn uitgewisseld</summary>
+<h2 id="les-5--probeer-het-model-van-een-ander-uit">Probeer het model van een ander uit</h2>
+<p>Werk je alleen? Leg je toelichting weg en gebruik alleen je schets en definities. De bestellingen hieronder zijn fictief. Elke rij beschrijft één bestelling. Alle datums vallen in 2026.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Besteld</th>
+<th>Inhoud</th>
+<th>Afhandeling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101</td>
+<td>3 maart</td>
+<td>Twee kleine Margherita’s en één grote Margherita met extra olijven</td>
+<td>Betaald op 3 maart</td>
+</tr>
+<tr>
+<td>102</td>
+<td>8 maart</td>
+<td>Twee grote Funghi en één kleine zelf samengestelde pizza</td>
+<td>Betaald op 8 maart</td>
+</tr>
+<tr>
+<td>103</td>
+<td>31 maart</td>
+<td>Twee kleine Funghi</td>
+<td>Betaald op 1 april</td>
+</tr>
+<tr>
+<td>104</td>
+<td>19 maart</td>
+<td>Drie grote Funghi</td>
+<td>Geannuleerd en onbetaald</td>
+</tr>
+<tr>
+<td>105</td>
+<td>28 februari</td>
+<td>Eén kleine Funghi zonder ui</td>
+<td>Betaald op 1 maart</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>Maak voor maart het overzicht van de eigenaresse. Geef ook de aantallen per maat. Wijs voor elke uitkomst aan welke begrippen en relaties je hebt gebruikt.</li>
+<li>Waar moest je zelf informatie toevoegen om een antwoord te vinden? Schrijf één vraag aan de maker op voordat die uitleg geeft.</li>
+</ol>
+</details>
+<details>
+<summary>Open na 25 minuten · Eén wijziging</summary>
+<p>Stel dat bestelling 103 op 31 maart is betaald. Verder blijft alles gelijk. Voorspel eerst wat er verandert aan het maarttotaal en de eerste plaats. Controleer je voorspelling met de schets.</p>
+</details>
+<details>
+<summary>Bespreking · 60 minuten, ook zelfstandig te volgen</summary>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Tijd</th>
+<th>Wat doe je?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Vergelijk je drie gespreksvragen met die van een ander of met het verslag. Welke vraag voorkwam een verkeerde aanname?</td>
+</tr>
+<tr>
+<td>10–25</td>
+<td>Ruil modellen. Open de vijf bestellingen. De maker zwijgt de eerste vijf minuten. Noteer waar je als lezer vastloopt.</td>
+</tr>
+<tr>
+<td>25–40</td>
+<td>Open ‘Eén wijziging’ en controleer je voorspelling. Probeer bij voldoende tijd een extra geval van de begeleider of bedenk zelf een bestelling die een aanname op de proef stelt.</td>
+</tr>
+<tr>
+<td>40–50</td>
+<td>Pas je model aan of motiveer waarom het voldoet. Test je keuze met de oorspronkelijke gegevens en met de wijziging.</td>
+</tr>
+<tr>
+<td>50–55</td>
+<td>Verdedig één keuze met een voorbeeld. Welk alternatief heb je overwogen?</td>
+</tr>
+<tr>
+<td>55–60</td>
+<td>Pak je eerste schets van Milan erbij. Welke vraag zou je nu stellen voordat je tekent? Wijs één keuze aan die je nu anders zou maken of juist zou behouden. Leg uit waarom.</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p><a href="#antwoord-5">Vergelijk na je eigen beoordeling twee mogelijke uitwerkingen</a>.</p>
+<footer><a href="#start">Terug naar overzicht</a></footer></article>
+<article id="antwoord-5" hidden><small>Bijeenkomst 5 · Uitwerking</small><h1>Bella Napoli · Twee modellen voor dezelfde vraag</h1>
+<p><a href="#les-5">Terug naar de opdracht</a> · <a href="#controlelijst">Controlelijst</a></p>
+<h2 id="antwoord-5--welke-vraag-beantwoorden-we">Welke vraag beantwoorden we?</h2>
+<p>‘Het beste’ had ook de hoogste omzet of de grootste winstmarge kunnen betekenen. In het gesprek kiest de eigenaresse voor aantallen betaalde exemplaren. Een duurdere pizza kan meer omzet opleveren en toch minder vaak verkocht zijn. Prijzen en kosten vallen daarom buiten dit model.</p>
+<p>We werken met drie competentievragen.</p>
+<ol>
+<li>Welke bestellingen tellen mee voor een gekozen kalendermaand?</li>
+<li>Hoeveel exemplaren van elke soort zijn daarin verkocht, uitgesplitst naar maat?</li>
+<li>Welke soorten delen het hoogste totaal over alle maten?</li>
+</ol>
+<p>We tonen alleen soorten met verkopen. Of de eigenaresse ook soorten zonder verkopen wil zien, moeten we nog vragen. Daarvoor zouden we ook moeten weten wat die maand op de kaart stond.</p>
+<h2 id="antwoord-5--wat-betekenen-de-woorden">Wat betekenen de woorden?</h2>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Begrip</th>
+<th>Definitie voor deze oefening</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bestelling</td>
+<td>Een verzoek aan het restaurant om een of meer pizza’s te leveren.</td>
+</tr>
+<tr>
+<td>Telcategorie</td>
+<td>De groep waaronder de eigenaresse een verkochte pizza meetelt. Elke gekozen menusoort heeft een eigen categorie. Alle volledig zelf samengestelde pizza’s delen één categorie.</td>
+</tr>
+<tr>
+<td>Maat</td>
+<td>De gekozen grootte van een pizza.</td>
+</tr>
+<tr>
+<td>Betaaldatum</td>
+<td>De kalenderdag waarop de volledige betaling van de bestelling is ontvangen.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Een telcategorie is geen recept. De toevoeging van olijven verandert in dit geval de bereiding en laat de telcategorie gelijk. De naam ‘Margherita’ gebruiken we als aanduiding. We nemen voor deze proef aan dat we de gekozen menusoort ook bij een naamswijziging kunnen herkennen.</p>
+<p>In beide modellen kan een bestelling op één tijdstip nul of één betaaldatum hebben. Op dezelfde kalenderdag kunnen nul of meer bestellingen volledig betaald zijn. We leggen ook vast of een bestelling geannuleerd is. De maandselectie volgt uit die twee gegevens. We beperken ons tot de betaalgevallen uit het gesprek.</p>
+<h2 id="antwoord-5--model-a--groepeer-wat-je-samen-telt">Model A · Groepeer wat je samen telt</h2>
+<p>Een <strong>telgroep</strong> omvat alle pizza’s binnen één bestelling met dezelfde telcategorie en maat. Het <strong>aantal</strong> is het positieve gehele aantal exemplaren in die groep. Per combinatie van bestelling, categorie en maat is er hoogstens één groep.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Lees van links naar rechts</th>
+<th>Lees terug</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Een bestelling bevat één of meer telgroepen.</td>
+<td>Elke telgroep hoort bij precies één bestelling.</td>
+</tr>
+<tr>
+<td>Een telgroep valt in precies één telcategorie.</td>
+<td>Een categorie kan bij nul of meer telgroepen voorkomen.</td>
+</tr>
+<tr>
+<td>Een telgroep heeft precies één maat.</td>
+<td>Een maat kan bij nul of meer telgroepen voorkomen.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bestelling 101 levert twee groepen op. De kleine Margherita’s vormen één groep met aantal twee. De grote vormt een groep met aantal één. Tel voor de geselecteerde bestellingen de <strong>aantallen</strong> op. Als je de groepen zelf telt, kom je bij 101 één pizza tekort.</p>
+<p>Dit model is compact voor de verkoopvraag. Een telgroep hoeft niet overeen te komen met een regel op een kassabon. Twee kleine Margherita’s op aparte regels vormen binnen dezelfde bestelling nog steeds één telgroep.</p>
+<h2 id="antwoord-5--model-b--onderscheid-elk-besteld-exemplaar">Model B · Onderscheid elk besteld exemplaar</h2>
+<p>Een <strong>besteld exemplaar</strong> is één afzonderlijk gevraagde pizza binnen een bestelling. Ook twee identiek bestelde pizza’s zijn twee exemplaren. Het bestelde exemplaar is al te onderscheiden voordat de keuken het bereidt.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Lees van links naar rechts</th>
+<th>Lees terug</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Een bestelling omvat één of meer bestelde exemplaren.</td>
+<td>Elk exemplaar hoort bij precies één bestelling.</td>
+</tr>
+<tr>
+<td>Een exemplaar valt in precies één telcategorie.</td>
+<td>Een categorie kan bij nul of meer exemplaren voorkomen.</td>
+</tr>
+<tr>
+<td>Een exemplaar heeft precies één maat.</td>
+<td>Een maat kan bij nul of meer exemplaren voorkomen.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bij 101 onderscheiden we voor de uitleg 101a, 101b en 101c. De eerste twee zijn klein, de derde is groot. Tel de <strong>exemplaren</strong> per categorie en maat. Een afzonderlijk aantal per exemplaar is overbodig.</p>
+<p>In beide modellen geldt het minimum van één voor een geplaatste pizzabestelling. Een leeg winkelmandje valt buiten onze definitie. Uit de vijf voorbeelden volgt geen maximum voor de omvang van een bestelling. De modellen laten die grens open.</p>
+<h2 id="antwoord-5--dezelfde-proef-voor-beide-modellen">Dezelfde proef voor beide modellen</h2>
+<p>Pas de <a href="#les-5--aan-tafel-bij-bella-napoli">afspraken van de eigenaresse</a> toe op de <a href="#les-5--probeer-het-model-van-een-ander-uit">vijf fictieve bestellingen</a>. Zo kun je de telling voor maart per bestelling controleren.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Bestelling</th>
+<th>Wat telt mee in maart?</th>
+<th style="text-align:right">Aantal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101</td>
+<td>Twee kleine en één grote Margherita. De extra olijven veranderen de soort voor deze telling niet.</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Twee grote Funghi en één kleine zelf samengestelde pizza.</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>103</td>
+<td>De betaling valt in april.</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>104</td>
+<td>Deze bestelling is geannuleerd en onbetaald.</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>105</td>
+<td>Eén kleine Funghi zonder ui. De bestelling is in februari geplaatst en in maart betaald.</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Samen zijn dat <strong>3 + 3 + 0 + 0 + 1 = 7</strong> pizza’s. Per soort en maat levert dat het volgende overzicht op.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Telcategorie</th>
+<th style="text-align:right">Klein</th>
+<th style="text-align:right">Groot</th>
+<th style="text-align:right">Totaal maart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Margherita</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Funghi</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Zelf samengesteld</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td><strong>Totaal</strong></td>
+<td style="text-align:right"><strong>4</strong></td>
+<td style="text-align:right"><strong>3</strong></td>
+<td style="text-align:right"><strong>7</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Margherita en Funghi delen de eerste plaats.</strong> Bij betaling van 103 op 31 maart krijgt Funghi twee kleine exemplaren erbij. Funghi staat dan alleen bovenaan met vijf. Het maandtotaal wordt negen. Er is geen nieuwe bestelling bij gekomen.</p>
+<p>Een valkuil bij de controle is dat selectie op besteldatum ook Funghi zou laten winnen. In de oorspronkelijke gegevens zou je dan 105 verliezen en 103 toevoegen. Je zou vier Funghi tellen. Controleer dus ook de aantallen en de bijbehorende bestellingen.</p>
+<h2 id="antwoord-5--wanneer-maakt-het-modelverschil-uit">Wanneer maakt het modelverschil uit?</h2>
+<p>Stel dat de keuken wil vastleggen welke van de twee kleine Margherita’s uit 101 opnieuw is gebakken. Model A kent alleen de groep. Model B kan een gebeurtenis aan 101a koppelen en 101b ongemoeid laten. In beide gevallen moet je de bereiding nog toevoegen. Opnieuw bakken voegt op zichzelf geen verkoop toe.</p>
+<p>Voor de maandtelling voldoet A. B biedt een aanknopingspunt voor vragen over afzonderlijke pizza’s, mits de keuken ze ook uit elkaar kan houden. Kies op basis van de vragen die je moet beantwoorden. Een andere indeling is verdedigbaar als je dezelfde antwoorden kunt reproduceren en de grenzen kunt uitleggen.</p>
+<h2 id="antwoord-5--wat-heb-je-zojuist-geleerd">Wat heb je zojuist geleerd?</h2>
+<p>Begin bij een volgende businessvraag met twee mogelijke betekenissen. Vraag welke beslissing de opdrachtgever wil nemen voordat je een model kiest. <a href="#leidraad--5-zelf-aan-de-slag">Lees verder in de modelleerleidraad</a>.</p>
+<footer><a href="#start">Terug naar overzicht</a></footer></article>
+<article id="leidraad" hidden><small>Naslag</small><h1>Van een vraag naar een conceptueel informatiemodel</h1>
+<p>Een collega stelt een vraag. Je kunt één antwoord geven of je kunt samen onderzoeken welke kennis nodig is om ook het volgende geval te begrijpen. Dat laatste is het werk dat je met een conceptueel informatiemodel (CIM) doet.</p>
+<p>Gebruik deze leidraad na een oefening of bij een eigen opdracht. Je kunt op elke stap terugkomen. We gebruiken één klein voorbeeld uit een bibliotheek.</p>
+<h2 id="leidraad--1-van-informatiebehoefte-naar-competentievraag">1. Van informatiebehoefte naar competentievraag</h2>
+<p><strong>Vraag naar de bedoeling.</strong> ‘Welke boeken zijn populair?’ Wat gaat de bibliothecaris met het antwoord doen? Voor de inkoop wil zij weten welke titels in een maand het vaakst zijn uitgeleend. Reserveringen en verlengingen laat ze buiten de telling. Daarmee heb je de <strong>afbakening</strong>.</p>
+<p><strong>Formuleer een competentievraag.</strong> Zo’n vraag beschrijft welke kennis het model moet kunnen uitdrukken of afleiden. ‘Hoe vaak is in een gekozen maand een uitlening begonnen van een exemplaar van een bepaalde titel?’ kun je al stellen voordat je een model hebt.</p>
+<p><strong>Onderzoek je bronnen.</strong> De bibliothecaris geeft de telregel. Een uitleenbon laat één geval zien. Schrijf bij een eigen aanname een vraagteken en noteer wie haar kan bevestigen.</p>
+<p><strong>Probeer zelf.</strong> Wat zou je anders moeten weten als de bibliothecaris vooral wil weten waarvoor mensen op een wachtlijst staan?</p>
+<h2 id="leidraad--2-begrippen-afbakenen-en-gevallen-herkennen">2. Begrippen afbakenen en gevallen herkennen</h2>
+<p>Een <strong>begrip</strong> geeft betekenis aan een term. Schrijf een definitie door eerst een ruimere categorie te noemen en daarna de onderscheidende kenmerken. Controleer met een voorbeeld en een grensgeval.</p>
+<ul>
+<li>Een <em>exemplaar</em> is hier een afzonderlijk fysiek boek dat de bibliotheek kan uitlenen.</li>
+<li>Een <em>uitlening</em> is in dit voorbeeld de verstrekking van één exemplaar aan een lener voor tijdelijk gebruik.</li>
+</ul>
+<p>Een reservering zonder verstrekking is geen uitlening. Dezelfde lezer kan hetzelfde exemplaar na teruggave opnieuw lenen. Het boek blijft hetzelfde en er ontstaat een tweede uitlening. Zo onderzoek je <strong>identiteit</strong>. Vraag wat kan veranderen terwijl je nog over hetzelfde geval spreekt.</p>
+<p>Een <strong>objecttype</strong> beschrijft een soort zaken die je in je model afzonderlijk wilt herkennen. Eén geval ervan heet een <strong>instantie</strong>. Zo is het boek met nummer E17 een instantie van het objecttype Exemplaar.</p>
+<p><strong>Probeer zelf.</strong> Twee versleten exemplaren worden vervangen door twee nieuwe van dezelfde titel. Wat blijft gelijk? Waarvoor heb je vier afzonderlijke gevallen nodig?</p>
+<h2 id="leidraad--3-van-een-voorbeeld-naar-een-model">3. Van een voorbeeld naar een model</h2>
+<p>Bij een conceptueel model op <strong>MIM-niveau 2</strong> bepaal je over welke zaken je informatie nodig hebt, welke kenmerken ertoe doen en hoe die zaken samenhangen. Je kunt dat bespreken zonder een database of berichtenformaat te kiezen.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Wat wil je uitdrukken?</th>
+<th>Vakterm</th>
+<th>Voorbeeld</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Een soort zaken die je afzonderlijk wilt herkennen en beschrijven</td>
+<td>Objecttype</td>
+<td>Exemplaar</td>
+</tr>
+<tr>
+<td>Eén geval van zo’n type</td>
+<td>Instantie</td>
+<td>Het boek met bibliotheeknummer E17</td>
+</tr>
+<tr>
+<td>Een kenmerk dat je met een waarde beschrijft</td>
+<td>Attribuutsoort</td>
+<td>Begindatum van een uitlening</td>
+</tr>
+<tr>
+<td>Een betekenisvol verband tussen typen</td>
+<td>Relatiesoort</td>
+<td>Uitlening betreft exemplaar</td>
+</tr>
+</tbody>
+</table></div>
+<p>Een begrip kan dus op verschillende manieren in een model terugkomen. Voor de maandtelling volstaat een begindatum als kenmerk. Bij een vraag over openingstijden en feestdagen zou je kunnen besluiten kalenderdagen afzonderlijk te beschrijven.</p>
+<p><strong>Lees een relatie in beide richtingen.</strong> De cardinaliteit geeft aan hoeveel verschillende gevallen aan de andere kant bij één vertrekpunt mogen of moeten horen. Kies eerst één tijdstip. Onderzoek per richting de ondergrens en de bovengrens.</p>
+<ul>
+<li>Volgens onze definitie betreft iedere uitlening precies één exemplaar.</li>
+<li>Een exemplaar op de plank kan nul lopende uitleningen hebben. Als de bibliotheek bevestigt dat dubbele gelijktijdige uitlening uitgesloten is, is het maximum één. Zonder die bevestiging blijft de grens te onderzoeken.</li>
+</ul>
+<p><strong>Probeer zelf.</strong> Op één bon staan drie boeken. Hoeveel uitleningen tel je volgens de definitie? Wat zou veranderen als je één uitlening per bon definieerde?</p>
+<h2 id="leidraad--4-een-model-beoordelen-en-bijstellen">4. Een model beoordelen en bijstellen</h2>
+<p><strong>Onderzoek specialisatie.</strong> Is elk geval van het ene type ook een geval van het andere? Een grootletterexemplaar is een specialisatie van exemplaar als het om een uitleenbaar fysiek boek met extra grote letters gaat. Een uitlening is nooit een soort exemplaar. Het verband ‘betreft’ past daar beter. Met <strong>generalisatie</strong> leg je gedeelde kenmerken bij een algemener type vast. Gebruik dit alleen als het je vragen helpt beantwoorden.</p>
+<p><strong>Voorspel en toets.</strong> Stel dat E17 en E18 bij dezelfde titel horen. E17 wordt op 3 en 20 maart uitgeleend, met teruggave tussendoor. E18 wordt op 24 maart uitgeleend. Je verwacht drie uitleningen, twee exemplaren en één titel. Verplaats alleen de laatste uitlening naar april. Hoeveel uitleningen en hoeveel verschillende uitgeleende exemplaren blijven er in maart over? Controleer of een ander die uit je model kan aflezen.</p>
+<p><strong>Leg je keuze vast.</strong> ‘Ik onderscheid uitleningen van exemplaren omdat een exemplaar meermaals kan worden uitgeleend. Alleen het aantal exemplaren per titel zou voor maart twee in plaats van drie opleveren.’ Bewaar ook je bron en de voorwaarden waaronder je het alternatief zou heroverwegen.</p>
+<p>Als een proef mislukt, zoek de eerste stap waar de betekenis verloren ging. Soms moet je een relatie toevoegen. Soms moet je terug naar de vraag wat ‘populair’ betekent.</p>
+<h2 id="leidraad--5-zelf-aan-de-slag">5. Zelf aan de slag</h2>
+<p>Begin met één vraag uit je eigen omgeving. Noteer de bron, definieer twee begrippen en teken één relatie. Voeg een concreet geval toe en verander precies één gegeven. Laat een ander het verschil uitleggen. Gebruik de <a href="#controlelijst">controlelijst</a> om te bepalen wat je nog moet uitzoeken.</p>
+<p>Voor verdieping is de openbare <a href="https://docs.geostandaarden.nl/mim/def-st-mim-20240613/" target="_blank" rel="noopener noreferrer" title="Opent in een nieuw tabblad" aria-describedby="extern">MIM 1.2-specificatie</a> beschikbaar. Paragraaf 1.6.2 beschrijft het conceptuele niveau. De bibliotheek en haar telregels zijn fictief.</p>
+<footer><a href="#start">Terug naar overzicht</a></footer></article>
+<article id="controlelijst" hidden><small>Naslag</small><h1>Kan een ander met mijn model werken?</h1>
+<p>Gebruik deze vragen bij je eigen model en bij dat van een collega. Noteer per rij waar je het antwoord kunt aanwijzen. Zet een vraagteken als de lezer nog uitleg nodig heeft.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Criterium</th>
+<th>Wat controleer je?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relevantie</td>
+<td>Welke competentievraag helpt de oorspronkelijke informatiebehoefte te beantwoorden? Kun je bij de vraag beginnen en het antwoord via je model terugvinden?</td>
+</tr>
+<tr>
+<td>Eenduidigheid</td>
+<td>Kun je met elke definitie een passend voorbeeld aanwijzen en een grensgeval uitsluiten?</td>
+</tr>
+<tr>
+<td>Identiteit</td>
+<td>Wanneer gaat het om hetzelfde geval en wanneer tel je twee verschillende gevallen?</td>
+</tr>
+<tr>
+<td>Samenhang</td>
+<td>Kun je iedere relatie in twee richtingen als een begrijpelijke zin lezen?</td>
+</tr>
+<tr>
+<td>Cardinaliteit</td>
+<td>Welk minimum en maximum gelden aan elke kant op hetzelfde tijdstip? Welke uitspraak of aanname onderbouwt die grenzen?</td>
+</tr>
+<tr>
+<td>Toetsbaarheid</td>
+<td>Wat voorspel je als precies één gegeven verandert? Klopt dat met je model?</td>
+</tr>
+<tr>
+<td>Navolgbaarheid</td>
+<td>Welke keuze volgt uit de bron, welke heb je zelf gemaakt en welk alternatief heb je overwogen?</td>
+</tr>
+<tr>
+<td>Eenvoud</td>
+<td>Wat kun je weglaten zonder dat een gevraagd antwoord verloren gaat?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kies één vraagteken. Beschrijf welke aanpassing of aanvullende vraag nodig is en probeer het voorbeeld opnieuw.</p>
+<p><a href="#les-5">Terug naar de opdracht</a></p>
+<footer><a href="#start">Terug naar overzicht</a></footer></article>
+<noscript>Schakel JavaScript in om de lessen te openen.</noscript>
+</main>
+<div class="voet"><span id="extern">↗ Externe bron · opent in een nieuw tabblad · internet nodig</span><br>Lesmateriaal abd5403670c3<br>Persoonlijk initiatief van Han Joosten. De politie is onderwerp van de oefencasus. Deze uitgave is onafhankelijk van de politie.
+<div class="rechten">
+© 2026 Han Joosten · CIM-atelier<br>
+Het eigen lesmateriaal, inclusief opdrachten, uitwerkingen en illustraties, valt onder
+<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener noreferrer" aria-describedby="extern">CC BY-SA 4.0</a>
+(Naamsvermelding-GelijkDelen). Materiaal van derden en gelinkte bronnen vallen hierbuiten.
+<details><summary>JavaScript en CSS · MIT-licentie</summary>
+<pre lang="en">MIT License
+
+Copyright (c) 2026 Han Joosten
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+</details>
+</div>
+</div>
+<script>
+/*!
+MIT License
+
+Copyright (c) 2026 Han Joosten
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const hoofd=document.getElementById('inhoud');
+document.querySelector('.skip').addEventListener('click',event=>{
+  event.preventDefault();
+  hoofd.focus({preventScroll:true});
+  hoofd.scrollIntoView();
+});
+
+// Herhaal de kolomnaam op kleine schermen. Houd de echte koppen voor schermlezers.
+for(const tabel of document.querySelectorAll('.tabel table')){
+  const koppen=tabel.tHead.rows[0].cells;
+  tabel.setAttribute('role','table');
+  for(const groep of [tabel.tHead,...tabel.tBodies]){
+    groep.setAttribute('role','rowgroup');
+    for(const rij of groep.rows){
+      rij.setAttribute('role','row');
+      for(const cel of rij.cells){
+        if(cel.tagName==='TH'){
+          cel.scope='col';
+          cel.setAttribute('role','columnheader');
+          continue;
+        }
+        cel.setAttribute('role','cell');
+        const label=document.createElement('span');
+        label.className='kolomnaam';
+        label.setAttribute('aria-hidden','true');
+        label.textContent=koppen[cel.cellIndex].textContent;
+        cel.prepend(label);
+      }
+    }
+  }
+}
+
+function toon(eersteKeer=false){
+  const doel=document.getElementById(location.hash.slice(1)) || document.getElementById('start');
+  const pagina=doel.closest('article,section') || document.getElementById('start');
+  for(const item of document.querySelectorAll('main > article,main > section')) item.hidden=item!==pagina;
+  for(let el=doel.parentElement;el;el=el.parentElement) if(el.tagName==='DETAILS') el.open=true;
+  const les=pagina.id.match(/^(les|antwoord)-(\d+)$/);
+  const keuze=document.getElementById('leskeuze');
+  keuze.hidden=!les;
+  const links=keuze.querySelectorAll('a');
+  if(les){
+    const deel=les[1]==='antwoord'?'Uitwerking':'Opdracht';
+    keuze.querySelector('span').textContent='Les '+les[2]+' van '+links.length+' · '+deel;
+  }
+  for(const link of document.querySelectorAll('nav a:not(.logo)')){
+    link.removeAttribute('aria-current');
+    if(les && link.hash==='#les-'+les[2]) link.setAttribute('aria-current','step');
+    if(!les && link.hash==='#'+pagina.id) link.setAttribute('aria-current','page');
+  }
+  document.title=pagina.querySelector('h1').textContent+' · CIM-atelier';
+  const focus=doel===pagina?pagina.querySelector('h1'):doel;
+  focus.tabIndex=-1;
+  if(!eersteKeer) focus.focus({preventScroll:true});
+  if(doel===pagina) window.scrollTo(0,0);
+  else doel.scrollIntoView();
+}
+window.addEventListener('hashchange',()=>toon());
+toon(true);
+// Bij een rechtstreekse leslink springt de browser zelf naar het fragment.
+// Begin boven bij de leskeuze, behalve bij een link naar een specifieke passage.
+window.addEventListener('load',()=>{
+  if(/^#(les-\d+|antwoord-\d+|leidraad|controlelijst|start)$/.test(location.hash)){
+    requestAnimationFrame(()=>{
+      if(document.activeElement!==document.body) return;
+      document.body.tabIndex=-1;
+      document.body.focus({preventScroll:true});
+      window.scrollTo(0,0);
+    });
+  }
+});
+</script>
+</body></html>
